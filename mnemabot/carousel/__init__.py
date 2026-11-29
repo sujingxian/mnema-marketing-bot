@@ -49,7 +49,7 @@ def build(kind: str, item: dict, out_dir: Path, day: dt.date, seed: int,
     files: list[Path] = []
     if kind == "notebook":
         from . import notebook
-        style = ["black", "black", "cream", "kraft"][seed % 4]      # one notebook per post
+        style = "black"      # dark black-and-white performs best (2026-11-30)
         pages = list(item["pages"])
         pages.append({"type": "list", "title": "p.s.", "lines": [], "note": PS_NOTEBOOK[seed % len(PS_NOTEBOOK)]})
         for i, pg in enumerate(pages):

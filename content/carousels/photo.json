@@ -1,5 +1,5 @@
 {
- "_rules": "Photo carousels for the second TikTok account: one line of text per slide over a CC0 / public-domain photo from content/photos (see mnemabot/carousel/photos.py; licence + source of every photo in content/photos/manifest.json). Slide 1 is the hook. Short lines (<= 14 words). The photos are mood, never presented as the poster or as a Mnema user. 'mood' picks photo tags.",
+ "_rules": "Dark black-and-white look (greyscale, low-key). Photo carousels for the second TikTok account: one line of text per slide over a CC0 / public-domain photo from content/photos (see mnemabot/carousel/photos.py; licence + source of every photo in content/photos/manifest.json). Slide 1 is the hook. Short lines (<= 14 words). The photos are mood, never presented as the poster or as a Mnema user. 'mood' picks photo tags.",
  "items": [
   {"id": "p01", "mood": ["dusk", "road"], "title": "homesick for a time, not a place", "tags": "#homesick #nostalgia #feelings #growingup #journaling",
    "slides": ["do you ever feel homesick for a time instead of a place?", "when summer holidays felt endless", "when your biggest worry was the bus home", "when your friends were all one street away", "you can't go back.", "but you can write down what you miss about it.", "that's how you find out what you still need."]},

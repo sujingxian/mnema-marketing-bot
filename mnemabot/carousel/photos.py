@@ -147,10 +147,14 @@ def _cover(im: Image.Image) -> Image.Image:
 def slide(photo: dict, text: str, out: Path, first: bool = False, seed: int = 0) -> Path:
     """One slide: photo cover-cropped to 9:16, darkened a little, text centred in TikTok's style."""
     im = _cover(Image.open(LIB / photo["file"]).convert("RGB"))   # no-op for harvested 9:16 files
-    arr = np.asarray(im, np.float32)
-    lum = arr.mean()
-    k = 0.72 if lum > 110 else 0.85                                   # keep text readable on bright photos
-    arr = arr * k
+    # dark black-and-white: greyscale, lifted contrast, pulled down to a low-key image
+    g = np.asarray(im.convert("L"), np.float32)
+    g = np.clip((g - g.mean()) * 1.25 + g.mean(), 0, 255)
+    target = 62.0                                                     # mean brightness of the finished slide
+    g = g * min(1.0, target / max(g.mean(), 1))
+    y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+    g = g * (0.80 + 0.20 * np.sin(y * np.pi))                         # darker top/bottom edges
+    arr = np.repeat(g[..., None], 3, -1)
     arr += np.random.default_rng(seed).normal(0, 3, arr.shape)        # film grain hides upscaling
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
 
@@ -168,7 +172,7 @@ def slide(photo: dict, text: str, out: Path, first: bool = False, seed: int = 0)
     for i, ln in enumerate(lines):
         x = (W - font.getlength(ln)) / 2
         d.text((x, y0 + i * lh), ln, font=font, fill=(255, 255, 255, 255),
-               stroke_width=max(3, size // 16), stroke_fill=(0, 0, 0, 255))
+               stroke_width=max(2, size // 30), stroke_fill=(0, 0, 0, 255))
     shadow = txt.split()[3].filter(ImageFilter.GaussianBlur(10))
     sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sh.putalpha(shadow.point(lambda v: int(v * 0.5)))

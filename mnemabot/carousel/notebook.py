@@ -25,7 +25,7 @@ PW, PH = 1000, 1500            # page canvas before perspective (drawn at 1x, fi
 
 STYLES = {
     # page colour, ink colour, ink alpha, desk base colour
-    "black": ((24, 24, 25), (236, 233, 226), 235, (52, 40, 32)),
+    "black": ((22, 22, 23), (238, 236, 232), 235, (30, 30, 31)),
     "cream": ((236, 229, 214), (30, 34, 52), 225, (88, 66, 48)),
     "kraft": ((196, 168, 128), (34, 30, 28), 230, (40, 38, 40)),
 }
@@ -276,7 +276,7 @@ def _find_coeffs(src, dst):
 def render(page: dict, out: Path, seed: int = 0, style: str | None = None) -> Path:
     rng_py = random.Random(seed)
     rng = np.random.default_rng(seed)
-    style = style or rng_py.choice(["black", "black", "cream", "kraft"])
+    style = style or "black"
     _, _, _, desk = STYLES[style]
     canvas = _desk(desk, rng).convert("RGBA")
 
@@ -334,9 +334,11 @@ def render(page: dict, out: Path, seed: int = 0, style: str | None = None) -> Pa
     light = 1.08 - 0.32 * np.clip(((x / W - lx) ** 2 * 0.8 + (y / H - 0.1) ** 2) ** 0.5, 0, 1.3)
     vig = 1 - 0.38 * np.clip(((x / W - 0.5) ** 2 + (y / H - 0.5) ** 2) / 0.5, 0, 1) ** 1.6
     arr = np.asarray(canvas.convert("RGB"), np.float32)
-    warm = np.array([1.03, 1.0, 0.95], np.float32)
+    warm = np.array([1.0, 1.0, 1.0], np.float32)
     arr = arr * (light * vig)[..., None] * warm
     arr += rng.normal(0, 4.5, arr.shape).astype(np.float32)   # sensor noise
+    if style == "black":                       # dark black-and-white look: drop colour entirely
+        arr = np.repeat(arr.mean(-1, keepdims=True), 3, -1)
     out_img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     out_img = out_img.filter(ImageFilter.GaussianBlur(0.45))
     out = Path(out)
