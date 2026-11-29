@@ -1,5 +1,5 @@
 {
- "next_index": 28,
+ "next_index": 29,
  "history": [
   {
    "index": 0,
@@ -1666,6 +1666,47 @@
      "slot": 1,
      "ok": true,
      "post_id": "6b0a3f84eab081a3f518f475"
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "slug": "emotion-11-heaviness",
+   "post_day": "2026-11-29",
+   "file": "2026-11-29-emotion-11-heaviness-f2.mp4",
+   "due": "2026-11-29T13:00:00+00:00",
+   "scheduled_at": "2026-11-29T01:15:50.139554+00:00",
+   "videos": [
+    {
+     "format": "F2",
+     "slot": 0,
+     "file": "2026-11-29-emotion-11-heaviness-f2.mp4",
+     "due": "2026-11-29T13:00:00+00:00",
+     "slug": "emotion-11-heaviness",
+     "url": "https://raw.githubusercontent.com/sujingxian/mnema-marketing-bot/main/videos/2026-11-29-emotion-11-heaviness-f2.mp4"
+    }
+   ],
+   "results": [
+    {
+     "service": "youtube",
+     "format": "F2",
+     "slot": 0,
+     "ok": true,
+     "post_id": "6b0b7ce05e276ead9feba8cb"
+    },
+    {
+     "service": "tiktok",
+     "format": "F2",
+     "slot": 0,
+     "ok": true,
+     "post_id": "6b0b7ce01a50ad405081ce54"
+    },
+    {
+     "service": "instagram",
+     "format": "F2",
+     "slot": 0,
+     "ok": true,
+     "post_id": "6b0b7ce1c2c05b6cf4b8b303"
     }
    ]
   }
