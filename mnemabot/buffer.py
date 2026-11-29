@@ -53,8 +53,9 @@ def channels(org_id: str | None = None) -> list[dict]:
     return gql(q, {"input": {"organizationId": org_id}})["channels"]
 
 
-def create_post(channel_id: str, text: str, video_url: str, due_at_iso: str,
-                metadata: dict | None = None, thumb_ms: int = 1500) -> dict:
+def create_post(channel_id: str, text: str, video_url: str | None, due_at_iso: str,
+                metadata: dict | None = None, thumb_ms: int = 1500, image_urls: list[str] | None = None) -> dict:
+    """A video post, or a photo post (TikTok photo mode / carousel) when image_urls is given."""
     q = """mutation CreatePost($input: CreatePostInput!) {
       createPost(input: $input) {
         ... on PostActionSuccess { post { id dueAt status } }
@@ -68,7 +69,8 @@ def create_post(channel_id: str, text: str, video_url: str, due_at_iso: str,
         "needsApproval": False,
         "mode": "customScheduled",
         "dueAt": due_at_iso,
-        "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": thumb_ms}}}],
+        "assets": ([{"image": {"url": u}} for u in image_urls] if image_urls
+                   else [{"video": {"url": video_url, "metadata": {"thumbnailOffset": thumb_ms}}}]),
     }
     if metadata:
         inp["metadata"] = metadata

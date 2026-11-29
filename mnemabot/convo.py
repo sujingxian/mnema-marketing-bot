@@ -336,7 +336,9 @@ def captions(rec: dict) -> dict:
     short = say if len(say) <= 70 else say[:67].rsplit(" ", 1)[0] + "…"
     tags = "#journaling #aijournal #overthinking #selfawareness #feelings"
     return {
-        "tiktok": f"I typed this into the journal app I'm building. The reply is unedited. What would you have said? "
+        # 2026-11-30 retro: identical TikTok captions gave the algorithm nothing to go on; lead with the
+        # line itself, like the YouTube titles that outperformed.
+        "tiktok": f"I told my AI journal: “{say}” The reply is unedited. What would you have said? "
                   f"{CTA['tiktok']} {tags}",
         "youtube_title": f"I told my AI journal: “{short}” #shorts"[:100],
         "youtube_desc": (f"Me: {say}\n\nMnema (real reply, unedited): {rec['reply']}\n\n"

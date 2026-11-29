@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "run | dry | diag | replace | convo"
+        description: "run | dry | diag | replace | convo | photos | carousel-sample"
         default: "run"
         required: true
       index:
@@ -56,5 +56,18 @@ jobs:
             convo) python -m mnemabot.convo sample "${INDEX:-3}" ;;
             replace) python -m mnemabot.replace --index "${INDEX:-0}" ;;
             dry)  python -m mnemabot.run_daily --dry-run $ARGS ;;
+            photos)
+              # grow the CC0 / public-domain photo library (Openverse), then commit it
+              python -m mnemabot.carousel.photos harvest "${INDEX:-4}"
+              git add content/photos
+              git commit -q -m "photos: harvest CC0/PD library" || echo "nothing new"
+              git pull -q --rebase origin main && git push -q origin main ;;
+            carousel-sample)
+              # render the first carousels of each kind into samples/ for review (nothing is posted)
+              python -m mnemabot.carousel sample notebook n01 n02 n04
+              python -m mnemabot.carousel sample photo p01 p03 p05
+              git add -f samples/carousels
+              git commit -q -m "samples: carousels" || echo "nothing new"
+              git pull -q --rebase origin main && git push -q origin main ;;
             *)    python -m mnemabot.run_daily $ARGS ;;
           esac

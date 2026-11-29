@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import plan, emotion, feature, buffer, convo
+from . import plan, emotion, feature, buffer, convo, carousel
 from .formats import FORMATS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +42,11 @@ IG_SLOT = 1                              # Instagram gets one post a day
 MIN_LEAD = dt.timedelta(minutes=90)      # Buffer needs time to fetch the file before the first slot
 KEEP_DAYS = 21                           # delete repo videos older than this (Buffer has fetched them long before)
 SERVICES = {"tiktok", "youtube", "instagram", "twitter", "x"}
+DISABLED = {"instagram"}                 # 2026-11-30 retro: ~70 views/post, dropped; channel can stay connected
+VIDEO_TIKTOK = {"suuu0580"}              # the TikTok account that gets the videos; any other TikTok
+                                         # channel in Buffer gets the photo-mode carousels instead
+CAROUSEL_SLOTS_ET = [(9, 0), (19, 0)]    # notebook carousel, photo carousel
+CAROUSELS = ROOT / "carousels"
 
 
 def load_state() -> dict:
@@ -146,6 +151,13 @@ def cleanup_old():
             continue
         if d < cutoff:
             git("rm", "-q", str(f.relative_to(ROOT)))
+    for dd in CAROUSELS.glob("*"):
+        try:
+            d = dt.date.fromisoformat(dd.name[:10])
+        except ValueError:
+            continue
+        if d < cutoff:
+            git("rm", "-rq", str(dd.relative_to(ROOT)))
 
 
 def write_pinned(day: dt.date, videos: list[dict]):
@@ -162,6 +174,38 @@ def write_pinned(day: dt.date, videos: list[dict]):
     head = ("# Pinned comments to post\n\nTikTok and Instagram can't pin comments through any API. "
             "After a post goes live, paste its line as a comment and pin it (about 1 minute).\n\n---\n")
     p.write_text(head + "\n".join(lines) + "\n\n" + old.lstrip(), encoding="utf-8")
+
+
+def used_carousels(history: list) -> tuple[set[str], set[str]]:
+    ids, photos = set(), set()
+    for h in history or []:
+        for c in h.get("carousels", []):
+            if any(r.get("ok") for r in c.get("results", [])) or c.get("dry"):
+                ids.add(c["id"])
+                photos.update(c.get("photos", []))
+    return ids, photos
+
+
+def render_carousels(day: dt.date, state: dict, idx: int) -> list[dict]:
+    """Next notebook + photo carousel. A kind that fails (e.g. empty photo library) is skipped."""
+    used, used_ph = used_carousels(state["history"])
+    out = []
+    for slot, kind in enumerate(carousel.KINDS):
+        try:
+            item = carousel.next_item(kind, used)
+            d = CAROUSELS / f"{day.isoformat()}-{item['id']}"
+            files = carousel.build(kind, item, d, day, seed=idx * 7 + slot, used_photos=used_ph)
+            ph = []
+            if (d / "photos.json").exists():
+                ph = [p["id"] for p in json.loads((d / "photos.json").read_text())]
+            out.append({"kind": kind, "id": item["id"], "slot": slot, "dir": d, "files": files,
+                        "photos": ph, "caps": carousel.captions(kind, item),
+                        "due": dt.datetime.combine(day, dt.time(*CAROUSEL_SLOTS_ET[slot]), tzinfo=ET)
+                                 .astimezone(dt.timezone.utc)})
+            print(f"carousel {kind} {item['id']}: {len(files)} slides → {d.relative_to(ROOT)}")
+        except Exception as e:
+            print(f"WARNING: {kind} carousel skipped: {e}")
+    return out
 
 
 def main():
@@ -216,6 +260,11 @@ def main():
             print(f"convo {cid}: {convo_rec['say']!r} → {convo_rec['reply']!r}")
         except convo.ConvoError as e:
             print(f"WARNING: conversation skipped today: {e}")
+
+    chans = [] if args.dry_run else buffer.channels()
+    car_chans = [c for c in chans if (c.get("service") or "").lower() == "tiktok"
+                 and c.get("name") not in VIDEO_TIKTOK and not c.get("isQueuePaused")]
+    cars = render_carousels(day, state, idx) if (car_chans or args.dry_run) else []
     if args.dry_run:
         return
 
@@ -225,6 +274,8 @@ def main():
         git("add", f"videos/{v['file']}")
         if v.get("record"):
             git("add", v["record"])
+    for c in cars:
+        git("add", str(c["dir"].relative_to(ROOT)))
     write_pinned(day, videos)
     git("add", "PINNED_COMMENTS.md")
     git("commit", "-q", "-m", f"video: {day.isoformat()} {slug} ({', '.join(v['format'] for v in videos)})")
@@ -232,12 +283,16 @@ def main():
     for v in videos:
         v["url"] = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/videos/{v['file']}"
         wait_public(v["url"])
+    for c in cars:
+        rel = c["dir"].relative_to(ROOT)
+        c["urls"] = [f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{rel}/{f.name}" for f in c["files"]]
+        wait_public(c["urls"][-1])
 
     results = []
     by_slot = {v["slot"]: v for v in videos}
-    for ch in buffer.channels():
+    for ch in chans:
         svc = (ch.get("service") or "").lower()
-        if svc not in SERVICES or ch.get("isQueuePaused"):
+        if svc not in SERVICES or svc in DISABLED or ch.get("isQueuePaused") or ch in car_chans:
             continue
         wanted = slots_for(svc, len(SLOTS_ET))
         if svc == "instagram":
@@ -253,6 +308,20 @@ def main():
                 results.append({"service": svc, "format": v["format"], "slot": s, "ok": True, "post_id": post.get("id")})
             except buffer.BufferError as e:
                 results.append({"service": svc, "format": v["format"], "slot": s, "ok": False, "error": str(e)[:400]})
+    for c in cars:
+        c["results"] = []
+        for ch in car_chans:
+            meta = {"tiktok": {"title": c["caps"]["title"], "isAiGenerated": c["caps"]["ai_generated"]}}
+            try:
+                post = buffer.create_post(ch["id"], c["caps"]["tiktok"], None,
+                                          c["due"].isoformat().replace("+00:00", "Z"), meta, image_urls=c["urls"])
+                r = {"service": "tiktok", "channel": ch.get("name"), "format": f"carousel-{c['kind']}",
+                     "ok": True, "post_id": post.get("id")}
+            except buffer.BufferError as e:
+                r = {"service": "tiktok", "channel": ch.get("name"), "format": f"carousel-{c['kind']}",
+                     "ok": False, "error": str(e)[:400]}
+            c["results"].append(r)
+            results.append(r)
     print(json.dumps(results, indent=1))
 
     state["history"].append({
@@ -262,6 +331,9 @@ def main():
         "videos": [{k: (val.isoformat() if k == "due" else val) for k, val in v.items() if k != "caps"}
                    for v in videos],
         "results": results,
+        "carousels": [{"kind": c["kind"], "id": c["id"], "dir": str(c["dir"].relative_to(ROOT)),
+                       "photos": c["photos"], "due": c["due"].isoformat(), "results": c["results"]}
+                      for c in cars],
     })
     if any(r["ok"] for r in results):
         state["next_index"] = idx + 1

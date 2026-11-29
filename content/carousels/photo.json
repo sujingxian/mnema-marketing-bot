@@ -1,0 +1,25 @@
+{
+ "_rules": "Photo carousels for the second TikTok account: one line of text per slide over a CC0 / public-domain photo from content/photos (see mnemabot/carousel/photos.py; licence + source of every photo in content/photos/manifest.json). Slide 1 is the hook. Short lines (<= 14 words). The photos are mood, never presented as the poster or as a Mnema user. 'mood' picks photo tags.",
+ "items": [
+  {"id": "p01", "mood": ["dusk", "road"], "title": "homesick for a time, not a place", "tags": "#homesick #nostalgia #feelings #growingup #journaling",
+   "slides": ["do you ever feel homesick for a time instead of a place?", "when summer holidays felt endless", "when your biggest worry was the bus home", "when your friends were all one street away", "you can't go back.", "but you can write down what you miss about it.", "that's how you find out what you still need."]},
+  {"id": "p02", "mood": ["night", "city"], "title": "things nobody tells you about your 20s", "tags": "#20s #adulting #feelings #quarterlifecrisis #journaling",
+   "slides": ["things nobody tells you about your 20s", "friendships end quietly. no fight, just less.", "you'll miss people you don't even want back", "everyone feels behind. even the ones posting", "your parents get older faster than you expected", "and you'll be fine. just not in a straight line."]},
+  {"id": "p03", "mood": ["rain", "window"], "title": "signs you're more tired than you admit", "tags": "#burnout #emotionalexhaustion #feelings #selfcare #journaling",
+   "slides": ["signs you're more tired than you admit", "you reread the same email 4 times", "small noises feel personal", "you cancel things you were looking forward to", "you scroll instead of sleep, every night", "you're not lazy. you're empty.", "rest isn't a reward. it's the repair."]},
+  {"id": "p04", "mood": ["dusk", "water"], "title": "it's okay to outgrow people", "tags": "#friendship #growth #feelings #healing #journaling",
+   "slides": ["it's okay to outgrow people", "you can love who they were", "and still not fit who you are now", "no villain. no big fight.", "just two people walking at different speeds.", "let it be sad. it doesn't have to be wrong."]},
+  {"id": "p05", "mood": ["night", "light"], "title": "questions to ask yourself before bed", "tags": "#journalprompts #selfreflection #journaling #nightroutine #feelings",
+   "slides": ["questions to ask yourself before bed", "what took more energy than it should have?", "what did i avoid today?", "who made today a little easier?", "what am i carrying into tomorrow?", "what can i put down tonight?", "say them out loud if writing feels like too much."]},
+  {"id": "p06", "mood": ["fog", "road"], "title": "you don't need a five year plan", "tags": "#lifeadvice #anxiety #feelings #growth #journaling",
+   "slides": ["you don't need a five year plan", "you need to know what drained you this week", "and what gave you even a little back", "do more of the second.", "that's the whole plan.", "it adds up faster than you think."]},
+  {"id": "p07", "mood": ["sky", "field"], "title": "small things that are actually big", "tags": "#mentalhealthawareness #selfcare #feelings #healing #journaling",
+   "slides": ["small things that are actually big", "replying \"i'm not great actually\"", "eating before you're starving", "leaving when you want to leave", "not checking their profile tonight", "going to bed when you're tired, not when you're done", "nobody claps for these. they still count."]},
+  {"id": "p08", "mood": ["city", "night"], "title": "what overthinking sounds like at 2am", "tags": "#overthinking #anxiety #insomnia #feelings #journaling",
+   "slides": ["what overthinking sounds like at 2am", "\"why did i say it like that\"", "\"they were definitely annoyed\"", "\"what if i'm actually bad at my job\"", "\"remember that thing from 2016?\"", "your brain isn't solving anything right now.", "it just wants somewhere to put it down."]},
+  {"id": "p09", "mood": ["water", "sky"], "title": "a reminder for the one who holds it together", "tags": "#strongfriend #emotionalexhaustion #feelings #healing #journaling",
+   "slides": ["a reminder for the one who holds it all together", "you don't have to be the calm one today", "you can let a text sit unanswered", "you can say \"i can't this week\"", "people who love you can handle it", "you're a person, not a support system."]},
+  {"id": "p10", "mood": ["dusk", "light"], "title": "why you feel worse on days off", "tags": "#burnout #restguilt #feelings #worklife #journaling",
+   "slides": ["why you feel worse on your days off", "your body finally stops bracing", "and everything you pushed down shows up", "it's not that rest makes you sad", "it's that rest makes it quiet enough to hear.", "write down what shows up. it's telling you something."]}
+ ]
+}

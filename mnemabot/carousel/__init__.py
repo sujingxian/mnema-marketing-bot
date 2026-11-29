@@ -1,0 +1,78 @@
+"""Photo-mode carousels for the second TikTok account.
+
+Two kinds, alternating by slot: generated notebook pages (notebook.py) and text over CC0 photos
+(photos.py). Content lives in content/carousels/{notebook,photo}.json; each item is used once,
+in order, and the ids used so far are read back from state/state.json.
+
+    python -m mnemabot.carousel sample notebook n01     # render to samples/carousels/ for a look
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+from ..links import CTA
+
+ROOT = Path(__file__).resolve().parents[2]
+CONTENT = ROOT / "content" / "carousels"
+KINDS = ("notebook", "photo")
+
+PS_NOTEBOOK = [
+    ["if writing it down feels like too much,", "try saying it out loud.", "that's why i'm building mnema."],
+    ["i'm building an app that does this", "from a voice note.", "it's called mnema."],
+    ["you talk for two minutes,", "it writes the page.", "that's mnema, the app i'm making."],
+]
+PS_PHOTO = [
+    "if writing feels like too much, say it out loud. i'm building an app for that: mnema",
+    "p.s. i'm making a voice journal called mnema. you talk, it writes the page.",
+]
+
+
+def items(kind: str) -> list[dict]:
+    return json.loads((CONTENT / f"{kind}.json").read_text())["items"]
+
+
+def next_item(kind: str, used: set[str]) -> dict:
+    pool = items(kind)
+    for it in pool:
+        if it["id"] not in used:
+            return it
+    # all used: loop, oldest first (the weekly script task should be topping this up)
+    print(f"WARNING: {kind} carousels exhausted — reusing")
+    return pool[len(used) % len(pool)]
+
+
+def build(kind: str, item: dict, out_dir: Path, day: dt.date, seed: int,
+          used_photos: set[str] | None = None) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    files: list[Path] = []
+    if kind == "notebook":
+        from . import notebook
+        style = ["black", "black", "cream", "kraft"][seed % 4]      # one notebook per post
+        pages = list(item["pages"])
+        pages.append({"type": "list", "title": "p.s.", "lines": [], "note": PS_NOTEBOOK[seed % len(PS_NOTEBOOK)]})
+        for i, pg in enumerate(pages):
+            pg = dict(pg)
+            pg.setdefault("date", f"{day.day:02d} / {day.month:02d}")
+            files.append(notebook.render(pg, out_dir / f"{i + 1:02d}.jpg", seed=seed * 10 + i, style=style))
+    else:
+        from . import photos
+        slides = list(item["slides"]) + [PS_PHOTO[seed % len(PS_PHOTO)]]
+        chosen = photos.pick(item.get("mood", []), len(slides), used_photos or set(), seed)
+        for i, (txt, ph) in enumerate(zip(slides, chosen)):
+            files.append(photos.slide(ph, txt, out_dir / f"{i + 1:02d}.jpg", first=(i == 0), seed=seed + i))
+        (out_dir / "photos.json").write_text(json.dumps(
+            [{k: p.get(k) for k in ("id", "creator", "license", "license_url", "landing")} for p in chosen],
+            indent=1, ensure_ascii=False))
+    return files
+
+
+def captions(kind: str, item: dict) -> dict:
+    body = item.get("caption") or item["slides"][0]
+    return {
+        "title": item["title"][:90],
+        "tiktok": f"{body} {CTA['tiktok']} {item.get('tags', '#journaling #feelings')}",
+        "ai_generated": kind == "notebook",        # generated photo-realistic pages → TikTok AIGC label
+    }
+

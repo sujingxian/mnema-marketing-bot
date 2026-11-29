@@ -1,0 +1,75 @@
+{
+ "_rules": "Notebook carousels for the second TikTok account. Every page is rendered as a generated photo of a hand-written journal (mnemabot/carousel/notebook.py), so posts are flagged isAiGenerated. Lowercase, plain words, no therapy jargon, no crisis topics. 2-3 content pages, then the p.s. page. title <= 90 chars (TikTok photo title).",
+ "items": [
+  {"id": "n01", "title": "what i actually needed", "tags": "#journaling #loneliness #feelings #selfawareness #journalwithme",
+   "caption": "wrote this after a night out where i talked to everyone and still felt alone.",
+   "pages": [
+    {"type": "table", "title": "feeling check-in", "cols": ["what happened", "what i felt", "what i needed"],
+     "rows": [["everyone was talking", "still alone", "to feel seen"], ["i said i'm fine", "heavy", "someone to ask twice"], ["i stayed busy", "numb", "a quiet minute"], ["i went home early", "left out", "to be understood"]],
+     "note": ["maybe loneliness isn't being alone.", "maybe it's not being known."]},
+    {"type": "list", "title": "things that helped a little", "lines": ["texting one person first", "saying the real answer once", "a walk with no headphones", "writing it down before bed"],
+     "note": ["small counts."]}]},
+  {"id": "n02", "title": "what anxiety says vs what i need", "tags": "#anxiety #overthinking #journaling #feelings #selfawareness",
+   "caption": "my brain at 1am vs what actually helps.",
+   "pages": [
+    {"type": "table", "title": "feeling note", "cols": ["anxiety says", "what i need", "try this"],
+     "rows": [["what if it goes wrong?", "certainty", "name what i know"], ["i need to fix this now", "control", "choose one next step"], ["they might be upset", "reassurance", "check the facts"], ["i can't slow down", "safety", "unclench + exhale"]],
+     "note": ["anxiety wants the whole future solved.", "my body may only need the next minute."]},
+    {"type": "list", "title": "the next minute", "lines": ["feet on the floor", "one glass of water", "one sentence on paper", "phone in the other room"],
+     "note": ["the rest can wait till morning."]}]},
+  {"id": "n03", "title": "the sunday night list", "tags": "#sundayscaries #anxiety #journaling #worklife #feelings",
+   "caption": "sunday 9pm and my chest already knows it's monday.",
+   "pages": [
+    {"type": "table", "title": "sunday check-in", "cols": ["what i'm dreading", "is it real?", "smallest prep"],
+     "rows": [["the 9am meeting", "kind of", "write 3 bullet points"], ["the inbox", "yes", "open it at 10, not 7"], ["being behind", "not sure", "list what's due"], ["the whole week", "no, just monday", "plan monday only"]],
+     "note": ["the dread is bigger than the week.", "it usually is."]},
+    {"type": "list", "title": "monday only", "lines": ["one hard thing before lunch", "eat something real", "leave on time once", "tell someone how it went"],
+     "note": ["that's enough for one day."]}]},
+  {"id": "n04", "title": "when you're always the strong friend", "tags": "#strongfriend #emotionalexhaustion #journaling #feelings #friendship",
+   "caption": "everyone calls me when it's bad. i don't know who i'd call.",
+   "pages": [
+    {"type": "table", "title": "feeling check-in", "cols": ["what i did", "what i felt", "what i wanted"],
+     "rows": [["listened for an hour", "tired", "someone to ask me"], ["said \"i'm good\"", "lonely", "to be honest once"], ["fixed their plan", "useful", "to not be useful"], ["checked on everyone", "invisible", "a check-in back"]],
+     "note": ["being strong for everyone", "is still carrying it alone."]},
+    {"type": "list", "title": "practising", "lines": ["\"actually, can i vent for a sec?\"", "not answering at midnight", "letting a friend pay", "saying \"i'm not okay\" out loud"],
+     "note": ["you're allowed to need things too."]}]},
+  {"id": "n05", "title": "overthinking a text, decoded", "tags": "#overthinking #anxiety #relationships #journaling #feelings",
+   "caption": "they replied \"ok.\" with a full stop.",
+   "pages": [
+    {"type": "table", "title": "overthinking log", "cols": ["what happened", "my story", "other stories"],
+     "rows": [["\"ok.\"", "they're annoyed", "they're busy"], ["seen, no reply", "i said too much", "they fell asleep"], ["short answer", "they don't care", "they're driving"], ["no emoji", "it's over", "they never use emoji"]],
+     "note": ["my first story is rarely the only one.", "it's just the loudest."]}]},
+  {"id": "n06", "title": "my social battery, honestly", "tags": "#introvert #socialbattery #journaling #feelings #selfcare",
+   "caption": "it's not that i don't like people. it's that i run out.",
+   "pages": [
+    {"type": "table", "title": "battery check", "cols": ["what drains me", "what refills me", "how i know"],
+     "rows": [["small talk", "one long talk", "my jaw is tight"], ["open plan office", "a closed door", "i reread emails"], ["\"quick catch-up\"", "a walk alone", "i want to cancel"], ["group chats", "my own playlist", "i go quiet"]],
+     "note": ["leaving early isn't rude.", "it's maintenance."]}]},
+  {"id": "n07", "title": "after the argument", "tags": "#relationships #conflict #journaling #feelings #communication",
+   "caption": "wrote this instead of sending the 4th paragraph.",
+   "pages": [
+    {"type": "table", "title": "after the argument", "cols": ["what i said", "what i meant", "what i felt"],
+     "rows": [["\"whatever, it's fine\"", "it isn't fine", "dismissed"], ["\"you always do this\"", "this happened again", "tired"], ["\"forget it\"", "please ask again", "hurt"], ["nothing", "i didn't have words", "overwhelmed"]],
+     "note": ["the fight was about the third column.", "we only talked about the first."]},
+    {"type": "list", "title": "tomorrow, try", "lines": ["\"when ___ happened, i felt ___\"", "one thing, not the whole list", "ask what they meant", "say sorry for the tone, not the feeling"],
+     "note": []}]},
+  {"id": "n08", "title": "rest guilt, a journal page", "tags": "#restguilt #burnout #productivity #journaling #feelings",
+   "caption": "did nothing all day and somehow i'm more tired.",
+   "pages": [
+    {"type": "table", "title": "feeling note", "cols": ["guilt says", "the truth", "permission"],
+     "rows": [["you wasted the day", "i was depleted", "rest is the work"], ["others did more", "others aren't me", "my pace is ok"], ["you should be further", "says who?", "today counts"], ["earn your rest", "rest isn't a prize", "i can just stop"]],
+     "note": ["you don't have to deserve rest", "to need it."]}]},
+  {"id": "n09", "title": "comparison, unpacked", "tags": "#comparison #selfworth #journaling #feelings #selfawareness",
+   "caption": "scrolled for 20 minutes and now i hate my life. wrote this.",
+   "pages": [
+    {"type": "table", "title": "comparison log", "cols": ["what i saw", "what i felt", "what it's about"],
+     "rows": [["an engagement post", "behind", "wanting to be chosen"], ["a new job", "stuck", "wanting to grow"], ["a holiday", "jealous", "needing a break"], ["a perfect body", "small", "wanting to feel ok in mine"]],
+     "note": ["envy is a map.", "it points at what i want."]}]},
+  {"id": "n10", "title": "what homesick actually means", "tags": "#homesick #movingabroad #loneliness #journaling #feelings",
+   "caption": "two years away and it still hits on random tuesdays.",
+   "pages": [
+    {"type": "table", "title": "feeling check-in", "cols": ["what triggered it", "what i missed", "what i can do here"],
+     "rows": [["a smell in the market", "my mum's kitchen", "cook her recipe"], ["a song in a cafe", "old friends", "voice note one of them"], ["rain at 5pm", "my old street", "walk somewhere new"], ["a public holiday", "being known", "invite someone over"]],
+     "note": ["homesick isn't always for a place.", "sometimes it's for a version of me."]}]}
+ ]
+}
