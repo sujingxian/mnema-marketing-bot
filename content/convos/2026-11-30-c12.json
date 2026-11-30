@@ -1,0 +1,51 @@
+{
+ "id": "c12",
+ "say": "I finally went back to the gym after three months and left after ten minutes because it felt like everyone was watching.",
+ "reply": "After three months away, walking back in probably already took a lot; then it felt like you couldn’t just be there unnoticed.",
+ "fetched_at": "2026-11-30T01:57:22.082601+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "8a44e227-845d-4d96-8be5-11b09dfe99b8",
+ "attempts": [
+  {
+   "reply": "You’d already pushed yourself to go back, and then feeling watched made it hard to stay.",
+   "session_id": "0fb1c8d2-18fb-475e-92cd-059931185e0e",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.889,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You got yourself there after three months, then feeling watched made it hard to stay.",
+   "session_id": "33efa4a8-2707-402e-8ed3-9377bfbe54c9",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.7,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "After three months away, walking back in probably already took a lot; then it felt like you couldn’t just be there unnoticed.",
+   "session_id": "8a44e227-845d-4d96-8be5-11b09dfe99b8",
+   "rejected": null,
+   "judge": null,
+   "score": 0.692,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You’d already gotten yourself there; feeling watched made it hard to stay long enough to settle in.",
+   "session_id": "79ab9e84-205e-4d28-ab02-9e32e073a618",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 1.0,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You’d already pushed yourself to show up, and feeling watched made staying feel too exposed.",
+   "session_id": "80914b86-bb2c-4657-bf26-d05dea7478af",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 1.0,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
