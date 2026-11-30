@@ -1,0 +1,13 @@
+# Photo ids never used in slides (faces, logos/brands, scans). One per line; text after # is ignored.
+616d1729-a789-4e7d-9b19-389f7af4d65b  # face
+d2f58bcf-6334-44b2-986a-92ff008f025f  # scanned print, not a photo
+826154f1-f032-4693-a945-6c594851778e  # scanned print
+3951fc12-0401-48a7-bbd6-e15d59ddee69  # scanned print
+90c114a6-4dd2-4161-baab-78d3db8beef2  # scanned print
+c84bbd7d-a400-4470-a52c-57a94a80c1bc  # shop signs/brands
+581dcc8a-6598-4330-820f-cd0ed28c2fb2  # shop signs/brands + face
+44f490a6-3c29-418a-83c0-d3f8f7e807f9  # face
+76606618-3dd0-496d-88a6-838cae371d80  # face
+4998c6a0-2861-4d84-abe2-ca461a8a288c  # face
+0fe21e51-8b7b-4885-a01b-04619aaed49c  # painting scan
+db029057-f9ca-40b5-9015-ae215b586263  # painting scan
