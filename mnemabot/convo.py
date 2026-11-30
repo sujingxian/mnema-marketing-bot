@@ -195,7 +195,13 @@ def fetch(cid: str, tries: int = 5, dest: Path = CONVOS) -> Path:
             # No judge (GitHub Models answered a bare "OK" in Actions, 2026-11-16). Fallback rule from
             # 15 real replies: "Maybe …" replies name the unsaid layer; replies that open with "You
             # knew / You wanted / You didn't…" hand the user's story back. Drop the latter.
-            if re.match(r"^\s*you\b", reply, re.I):
+            # 2026-11-30: the backend now opens almost every reply with "You". "You can / might /
+            # don't have to …" offers a new angle and is fine; "You got / made / went / 'd already …"
+            # retells what happened and is still dropped.
+            if (re.match(r"^\s*you\b", reply, re.I)
+                    and not re.match(r"^\s*you\s*(can|could|might|may|don['’]t have to|do not have to|"
+                                     r"are allowed|['’]re allowed|get to|deserve|are not|aren['’]t|"
+                                     r"['’]re not|'re not)\b", reply, re.I)):
                 why = "no judge; opens by handing their story back ('You …')"
             elif os.environ.get("MNEMA_REQUIRE_JUDGE", "0") == "1":
                 why = "judge unavailable; not posting unjudged replies"
