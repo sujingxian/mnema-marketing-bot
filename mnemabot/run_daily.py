@@ -91,8 +91,13 @@ def slot_time(day: dt.date, slot: int) -> dt.datetime:
 
 
 def slots_for(service: str, n_slots: int) -> list[int]:
-    if service in ("tiktok", "youtube"):
+    if service == "tiktok":
         return list(range(n_slots))
+    if service == "youtube":
+        # Buffer free plan: 2 YouTube Shorts per *rolling* 24 h. Two a day at 08:00/13:00 ET tripped it
+        # whenever Buffer ran a few minutes late (2026-11-30). One a day: the real conversation
+        # (516 avg views vs 240 for cards, week 3), else the card.
+        return [1, 0]
     if service == "instagram":
         return [IG_SLOT, 0]               # first one that exists that day (conversation, else the card)
     return [n_slots - 1]                 # x / twitter: evening only
@@ -297,7 +302,7 @@ def main():
         if svc not in SERVICES or svc in DISABLED or ch.get("isQueuePaused") or ch in car_chans:
             continue
         wanted = slots_for(svc, len(SLOTS_ET))
-        if svc == "instagram":
+        if svc in ("instagram", "youtube"):
             wanted = [next(s for s in wanted if s in by_slot)]
         for s in wanted:
             v = by_slot.get(s)
