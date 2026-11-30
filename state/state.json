@@ -1,5 +1,5 @@
 {
- "next_index": 29,
+ "next_index": 30,
  "history": [
   {
    "index": 0,
@@ -1707,6 +1707,97 @@
      "slot": 0,
      "ok": true,
      "post_id": "6b0b7ce1c2c05b6cf4b8b303"
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "slug": "emotion-12-frazzled",
+   "post_day": "2026-11-30",
+   "file": "2026-11-30-emotion-12-frazzled-f2.mp4",
+   "due": "2026-11-30T13:00:00+00:00",
+   "scheduled_at": "2026-11-30T00:08:29.619313+00:00",
+   "videos": [
+    {
+     "format": "F2",
+     "slot": 0,
+     "file": "2026-11-30-emotion-12-frazzled-f2.mp4",
+     "due": "2026-11-30T13:00:00+00:00",
+     "slug": "emotion-12-frazzled",
+     "url": "https://raw.githubusercontent.com/sujingxian/mnema-marketing-bot/main/videos/2026-11-30-emotion-12-frazzled-f2.mp4"
+    }
+   ],
+   "results": [
+    {
+     "service": "youtube",
+     "format": "F2",
+     "slot": 0,
+     "ok": true,
+     "post_id": "6b0cbe9b29c771e720edd399"
+    },
+    {
+     "service": "tiktok",
+     "format": "F2",
+     "slot": 0,
+     "ok": true,
+     "post_id": "6b0cbe9bfdca5b4894170fe7"
+    },
+    {
+     "service": "tiktok",
+     "channel": "qies757",
+     "format": "carousel-notebook",
+     "ok": true,
+     "post_id": "6b0cbe9c7409e3e862c52aca"
+    },
+    {
+     "service": "tiktok",
+     "channel": "qies757",
+     "format": "carousel-photo",
+     "ok": true,
+     "post_id": "6b0cbe9dccd886702841f6a1"
+    }
+   ],
+   "carousels": [
+    {
+     "kind": "notebook",
+     "id": "n01",
+     "dir": "carousels/2026-11-30-n01",
+     "photos": [],
+     "due": "2026-11-30T14:00:00+00:00",
+     "results": [
+      {
+       "service": "tiktok",
+       "channel": "qies757",
+       "format": "carousel-notebook",
+       "ok": true,
+       "post_id": "6b0cbe9c7409e3e862c52aca"
+      }
+     ]
+    },
+    {
+     "kind": "photo",
+     "id": "p01",
+     "dir": "carousels/2026-11-30-p01",
+     "photos": [
+      "a41fadd7-0bf6-4339-a06b-438547260693",
+      "69111e56-b26b-4f56-88ed-ef89dab1c46b",
+      "1d66d41d-f500-40d5-b419-f45e24b062f3",
+      "b238cbb6-e7ab-4c8a-b6b8-4a1b8f6762ea",
+      "babecc83-b32e-40fd-af13-3efb793d78f0",
+      "2cb659aa-494e-442a-bc65-3c272f223639",
+      "28df5a91-2ee9-4409-865a-25e464cac6cf",
+      "6b7da940-0981-4c6d-a56c-74b3113092b2"
+     ],
+     "due": "2026-12-01T00:00:00+00:00",
+     "results": [
+      {
+       "service": "tiktok",
+       "channel": "qies757",
+       "format": "carousel-photo",
+       "ok": true,
+       "post_id": "6b0cbe9dccd886702841f6a1"
+      }
+     ]
     }
    ]
   }
