@@ -247,6 +247,7 @@ def main():
 
     # real conversation (13:00 ET). Never blocks the day: on any failure the card still goes out.
     convo_rec = None
+    convo_err = None                                # kept in state.json: Action logs aren't readable from here
     if not args.no_convo:
         try:
             cid = convo.next_id()
@@ -258,8 +259,9 @@ def main():
                            "caps": convo.captions(convo_rec), "slug": f"convo-{cid}",
                            "record": str(rec_path.relative_to(ROOT))})
             print(f"convo {cid}: {convo_rec['say']!r} → {convo_rec['reply']!r}")
-        except convo.ConvoError as e:
-            print(f"WARNING: conversation skipped today: {e}")
+        except Exception as e:                      # any failure: the card still goes out
+            convo_err = f"{type(e).__name__}: {e}"[:600]
+            print(f"WARNING: conversation skipped today: {convo_err}")
 
     chans = [] if args.dry_run else buffer.channels()
     car_chans = [c for c in chans if (c.get("service") or "").lower() == "tiktok"
@@ -331,6 +333,7 @@ def main():
         "videos": [{k: (val.isoformat() if k == "due" else val) for k, val in v.items() if k != "caps"}
                    for v in videos],
         "results": results,
+        **({"convo_error": convo_err} if convo_err else {}),
         "carousels": [{"kind": c["kind"], "id": c["id"], "dir": str(c["dir"].relative_to(ROOT)),
                        "photos": c["photos"], "due": c["due"].isoformat(), "results": c["results"]}
                       for c in cars],
