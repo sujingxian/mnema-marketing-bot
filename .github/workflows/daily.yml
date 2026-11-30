@@ -53,7 +53,12 @@ jobs:
           [ -n "$INDEX" ] && ARGS="--index $INDEX"
           case "$MODE" in
             diag) python -m mnemabot.diag ;;
-            convo) python -m mnemabot.convo sample "${INDEX:-3}" ;;
+            convo)
+              # try the next N scenarios without using them up; replies + FAILED evidence are committed
+              python -m mnemabot.convo sample "${INDEX:-3}" || true
+              git add -f samples/convos
+              git commit -q -m "samples: convo check" || echo "nothing new"
+              git pull -q --rebase origin main && git push -q origin main ;;
             replace) python -m mnemabot.replace --index "${INDEX:-0}" ;;
             dry)  python -m mnemabot.run_daily --dry-run $ARGS ;;
             photos)
