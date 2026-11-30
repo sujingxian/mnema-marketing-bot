@@ -90,14 +90,30 @@ def slot_time(day: dt.date, slot: int) -> dt.datetime:
     return dt.datetime.combine(day, dt.time(*SLOTS_ET[slot]), tzinfo=ET).astimezone(dt.timezone.utc)
 
 
+# Buffer free plan: at most 2 YouTube Shorts per *rolling* 24 h. Two a day at fixed clock times has
+# zero slack — Buffer publishing a few minutes late pushed a 3rd post into the window and it failed
+# (6 stuck posts, 2026-11-30). So YouTube runs on its own clock: one post every 12 h 10 min. Any 24 h
+# window holds at most 2, with 20 min of slack per pair. YouTube times drift ~20 min later per day.
+YT_GAP = dt.timedelta(hours=12, minutes=10)
+
+
+def youtube_due(state: dict, now: dt.datetime) -> dt.datetime | None:
+    """Next YouTube slot: YT_GAP after the last one scheduled, never sooner than MIN_LEAD from now.
+    None when that is more than 30 h out: the 20 min/day drift has built a backlog, so skip one post
+    (about every 18 days) instead of letting the queue creep toward the free plan's 10-post cap."""
+    last = state.get("yt_last_due")
+    soonest = now + MIN_LEAD
+    if last:
+        nxt = max(dt.datetime.fromisoformat(last) + YT_GAP, soonest)
+        return None if nxt - now > dt.timedelta(hours=30) else nxt
+    return soonest
+
+
 def slots_for(service: str, n_slots: int) -> list[int]:
     if service == "tiktok":
         return list(range(n_slots))
     if service == "youtube":
-        # Buffer free plan: 2 YouTube Shorts per *rolling* 24 h. Two a day at 08:00/13:00 ET tripped it
-        # whenever Buffer ran a few minutes late (2026-11-30). One a day: the real conversation
-        # (516 avg views vs 240 for cards, week 3), else the card.
-        return [1, 0]
+        return list(range(n_slots))          # both videos; times come from youtube_due(), not SLOTS_ET
     if service == "instagram":
         return [IG_SLOT, 0]               # first one that exists that day (conversation, else the card)
     return [n_slots - 1]                 # x / twitter: evening only
@@ -302,17 +318,27 @@ def main():
         if svc not in SERVICES or svc in DISABLED or ch.get("isQueuePaused") or ch in car_chans:
             continue
         wanted = slots_for(svc, len(SLOTS_ET))
-        if svc in ("instagram", "youtube"):
+        if svc == "instagram":
             wanted = [next(s for s in wanted if s in by_slot)]
         for s in wanted:
             v = by_slot.get(s)
             if v is None:
                 continue
-            due_iso = v["due"].isoformat().replace("+00:00", "Z")
+            due = v["due"]
+            if svc == "youtube":
+                due = youtube_due(state, now)
+                if due is None:
+                    results.append({"service": svc, "format": v["format"], "slot": s, "ok": True,
+                                    "skipped": "youtube backlog; resyncing"})
+                    continue
+            due_iso = due.isoformat().replace("+00:00", "Z")
             try:
                 post = buffer.create_post(ch["id"], text_for(svc, v["caps"]), v["url"], due_iso,
                                           metadata_for(svc, v["caps"]))
-                results.append({"service": svc, "format": v["format"], "slot": s, "ok": True, "post_id": post.get("id")})
+                results.append({"service": svc, "format": v["format"], "slot": s, "ok": True, "post_id": post.get("id"),
+                                **({"due": due_iso} if svc == "youtube" else {})})
+                if svc == "youtube":
+                    state["yt_last_due"] = due.isoformat()
             except buffer.BufferError as e:
                 results.append({"service": svc, "format": v["format"], "slot": s, "ok": False, "error": str(e)[:400]})
     for c in cars:
