@@ -1,0 +1,19 @@
+{
+ "id": "c13",
+ "say": "My little brother got into the uni I didn't get into. I'm happy for him, but also not.",
+ "reply": "You can love him and still feel the sting of being reminded of what you wanted for yourself.",
+ "fetched_at": "2026-11-30T00:16:15.606121+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "405897f4-624d-4ea5-884e-5d142410ec00",
+ "attempts": [
+  {
+   "reply": "You can love him and still feel the sting of being reminded of what you wanted for yourself.",
+   "session_id": "405897f4-624d-4ea5-884e-5d142410ec00",
+   "rejected": null,
+   "judge": null,
+   "score": 0.875,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
