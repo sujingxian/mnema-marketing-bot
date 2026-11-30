@@ -1,0 +1,46 @@
+{
+ "id": "c12",
+ "say": "I finally went back to the gym after three months and left after ten minutes because it felt like everyone was watching.",
+ "attempts": [
+  {
+   "reply": "You’d already gotten yourself through the door, and then feeling watched made it hard to stay.",
+   "session_id": "1812b394-ff64-4e9b-823a-db21b02d402e",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 1.0,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You made it through the door after three months, then the feeling of being watched took over. That probably left you disappointed with yourself, even though showing up wasn’t nothing.",
+   "session_id": "f7b91832-f2cb-4864-89a5-7e2888072518",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.789,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You got yourself through the door, and then felt exposed before you could settle in. Maybe you were trying not to be seen struggling to get back into it.",
+   "session_id": "b1eee42f-7bc3-48ec-b109-fc7f41e492da",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.933,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You got yourself there after three months, and then felt exposed enough that staying became too much.",
+   "session_id": "98faa1f5-5ebf-4387-aa67-911833ad3892",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.75,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You got yourself through the door, but being seen there made it hard to stay.",
+   "session_id": "c1efa6c5-4c4f-45ef-ab72-4cf45c1756fb",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 1.0,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ]
+}

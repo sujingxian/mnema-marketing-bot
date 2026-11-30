@@ -1,0 +1,46 @@
+{
+ "id": "c13",
+ "say": "My little brother got into the uni I didn't get into. I'm happy for him, but also not.",
+ "attempts": [
+  {
+   "reply": "You can love him and still feel the sting of missing out on that place yourself. Both feelings get to be there.",
+   "session_id": "b8347061-bff8-483b-a51b-d337ed12815f",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.833,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You can be happy for him and still feel your own rejection sting again, right beside the celebration.",
+   "session_id": "229e3c3f-495f-4475-b0bd-3b7a5d26915c",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.8,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You can be proud of him and still feel the sting of being reminded it didn’t work out for you.",
+   "session_id": "1ca242cd-8d01-432d-8d09-669591d212bf",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.875,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You can be proud of him and still feel your own disappointment come back up.",
+   "session_id": "cab7442b-8706-472d-8ef9-f2c543a4ca2e",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.857,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You can love him and still feel the sting of getting the answer you wanted for yourself. Both feelings can sit there together.",
+   "session_id": "6fa58ccc-9870-4ded-9574-9e2b3259ab43",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 0.923,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ]
+}
