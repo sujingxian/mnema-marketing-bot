@@ -3,6 +3,10 @@
 TikTok and Instagram can't pin comments through any API. After a post goes live, paste its line as a comment and pin it (about 1 minute).
 
 ---
+## 2026-12-02
+- **08:00 ET · emotion-16-self-blame** → If this one landed: Mnema is the voice journal I'm building. You talk, it writes the entry and names what you felt. Search “Mnema” on the App Store. It's free to try.
+- **13:00 ET · convo-c13** → This is Mnema, the voice journal I'm building. You talk for a couple of minutes, it writes the entry, and it remembers what you told it last week. Search “Mnema” on the App Store. It's free to try.
+
 ## 2026-12-01
 - **08:00 ET · emotion-14-inferiority** → If this one landed: Mnema is the voice journal I'm building. You talk, it writes the entry and names what you felt. Search “Mnema” on the App Store. It's free to try.
 - **13:00 ET · convo-c12** → This is Mnema, the voice journal I'm building. You talk for a couple of minutes, it writes the entry, and it remembers what you told it last week. Search “Mnema” on the App Store. It's free to try.
