@@ -1,0 +1,19 @@
+{
+ "id": "c14",
+ "say": "It's 1am and I'm lying in bed replaying something I said at dinner.",
+ "reply": "At 1am, that one thing can keep getting louder in your head. Maybe you’re worried it landed differently than you meant.",
+ "fetched_at": "2026-12-02T16:07:41.931798+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "240d3b3a-ee9d-49f6-8ac3-07fd2236354c",
+ "attempts": [
+  {
+   "reply": "At 1am, that one thing can keep getting louder in your head. Maybe you’re worried it landed differently than you meant.",
+   "session_id": "240d3b3a-ee9d-49f6-8ac3-07fd2236354c",
+   "rejected": null,
+   "judge": null,
+   "score": 1.0,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
