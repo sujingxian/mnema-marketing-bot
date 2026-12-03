@@ -1,0 +1,19 @@
+{
+ "id": "c15",
+ "say": "I said yes to another project at work even though I'm already drowning.",
+ "reply": "Maybe saying no felt harder in the moment than taking on even more.",
+ "fetched_at": "2026-12-03T20:34:39.677482+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "527261e6-0a3a-49bc-b5ec-1e40487e037f",
+ "attempts": [
+  {
+   "reply": "Maybe saying no felt harder in the moment than taking on even more.",
+   "session_id": "527261e6-0a3a-49bc-b5ec-1e40487e037f",
+   "rejected": null,
+   "judge": null,
+   "score": 1.013,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
