@@ -45,7 +45,11 @@ SERVICES = {"tiktok", "youtube", "instagram", "twitter", "x"}
 DISABLED = {"instagram"}                 # 2026-11-30 retro: ~70 views/post, dropped; channel can stay connected
 VIDEO_TIKTOK = {"suuu0580"}              # the TikTok account that gets the videos; any other TikTok
                                          # channel in Buffer gets the photo-mode carousels instead
-CAROUSEL_SLOTS_ET = [(9, 0), (19, 0)]    # notebook carousel, photo carousel
+# Carousels are finished by hand on the owner's phone (notification mode), so they're timed for
+# Hobart, where the owner is: 12:30 and 20:30 local. (ET 09:00/19:00 meant a 1 am ping.)
+CAROUSEL_SLOTS_LOCAL = [(12, 30), (20, 30)]   # notebook carousel, photo carousel
+CAROUSEL_TZ = ZoneInfo("Australia/Hobart")
+CAROUSEL_SCHEDULING = "notification"     # "automatic" = posts silent; "notification" = owner adds a sound
 CAROUSELS = ROOT / "carousels"
 
 
@@ -207,6 +211,15 @@ def used_carousels(history: list) -> tuple[set[str], set[str]]:
     return ids, photos
 
 
+def carousel_due(day: dt.date, slot: int) -> dt.datetime:
+    """Hobart wall-clock slot on the post day; pushed a day later if that has already passed."""
+    due = dt.datetime.combine(day, dt.time(*CAROUSEL_SLOTS_LOCAL[slot]), tzinfo=CAROUSEL_TZ)
+    now = dt.datetime.now(dt.timezone.utc)
+    while due < now + MIN_LEAD:
+        due += dt.timedelta(days=1)
+    return due.astimezone(dt.timezone.utc)
+
+
 def render_carousels(day: dt.date, state: dict, idx: int) -> list[dict]:
     """Next notebook + photo carousel. A kind that fails (e.g. empty photo library) is skipped."""
     used, used_ph = used_carousels(state["history"])
@@ -221,8 +234,7 @@ def render_carousels(day: dt.date, state: dict, idx: int) -> list[dict]:
                 ph = [p["id"] for p in json.loads((d / "photos.json").read_text())]
             out.append({"kind": kind, "id": item["id"], "slot": slot, "dir": d, "files": files,
                         "photos": ph, "caps": carousel.captions(kind, item),
-                        "due": dt.datetime.combine(day, dt.time(*CAROUSEL_SLOTS_ET[slot]), tzinfo=ET)
-                                 .astimezone(dt.timezone.utc)})
+                        "due": carousel_due(day, slot)})
             print(f"carousel {kind} {item['id']}: {len(files)} slides → {d.relative_to(ROOT)}")
         except Exception as e:
             print(f"WARNING: {kind} carousel skipped: {e}")
@@ -346,8 +358,12 @@ def main():
         for ch in car_chans:
             meta = {"tiktok": {"title": c["caps"]["title"], "isAiGenerated": c["caps"]["ai_generated"]}}
             try:
+                # 2026-12-04: notification mode — Buffer's API has no TikTok sound option, so carousels
+                # went out silent. Buffer now pings the owner's phone at due time; they add a trending
+                # sound in TikTok and post (~1 min).
                 post = buffer.create_post(ch["id"], c["caps"]["tiktok"], None,
-                                          c["due"].isoformat().replace("+00:00", "Z"), meta, image_urls=c["urls"])
+                                          c["due"].isoformat().replace("+00:00", "Z"), meta, image_urls=c["urls"],
+                                          scheduling=CAROUSEL_SCHEDULING)
                 r = {"service": "tiktok", "channel": ch.get("name"), "format": f"carousel-{c['kind']}",
                      "ok": True, "post_id": post.get("id")}
             except buffer.BufferError as e:
