@@ -309,8 +309,13 @@ def render(page: dict, out: Path, seed: int = 0, style: str | None = None) -> Pa
 
     # place with perspective: the phone is held a bit above, slightly rotated
     sw, shh = stack.size
-    cx, cy = W / 2 + rng_py.uniform(-25, 25), H * 0.47 + rng_py.uniform(-30, 30)
-    scale = rng_py.uniform(1.0, 1.08)
+    # TikTok draws its own UI over photo posts: tab bar on top (~0-250 px), caption + sound row at
+    # the bottom (~1480+), action buttons down the right edge (x > ~960). Keep the page's writing
+    # inside y 290-1420 and x < 940 (2026-12-04: the header was hidden under the tab bar).
+    scale = rng_py.uniform(0.82, 0.86)
+    top = 250 + rng_py.uniform(0, 15)                 # where the page's top edge lands on screen
+    cx = 515 + rng_py.uniform(-12, 8)
+    cy = top + shh * scale / 2
     ang = math.radians(rng_py.uniform(-2.5, 2.5))
     keystone = rng_py.uniform(0.02, 0.05)   # top edge narrower → camera tilted
     hw, hh = sw * scale / 2, shh * scale / 2
