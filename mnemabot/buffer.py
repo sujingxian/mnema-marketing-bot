@@ -54,8 +54,11 @@ def channels(org_id: str | None = None) -> list[dict]:
 
 
 def create_post(channel_id: str, text: str, video_url: str | None, due_at_iso: str,
-                metadata: dict | None = None, thumb_ms: int = 1500, image_urls: list[str] | None = None) -> dict:
-    """A video post, or a photo post (TikTok photo mode / carousel) when image_urls is given."""
+                metadata: dict | None = None, thumb_ms: int = 1500, image_urls: list[str] | None = None,
+                scheduling: str = "automatic") -> dict:
+    """A video post, or a photo post (TikTok photo mode / carousel) when image_urls is given.
+    scheduling="notification": Buffer pushes the post to the owner's phone at due time and they finish
+    it in the TikTok app (used for carousels, so a trending sound can be added — the API can't)."""
     q = """mutation CreatePost($input: CreatePostInput!) {
       createPost(input: $input) {
         ... on PostActionSuccess { post { id dueAt status } }
@@ -65,7 +68,7 @@ def create_post(channel_id: str, text: str, video_url: str | None, due_at_iso: s
     inp = {
         "channelId": channel_id,
         "text": text,
-        "schedulingType": "automatic",
+        "schedulingType": scheduling,
         "needsApproval": False,
         "mode": "customScheduled",
         "dueAt": due_at_iso,
