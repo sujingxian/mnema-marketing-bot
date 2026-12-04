@@ -160,17 +160,17 @@ def slide(photo: dict, text: str, out: Path, first: bool = False, seed: int = 0)
 
     size = 92 if first else 76
     font = gfx.inter(size, "Bold")
-    lines = gfx.wrap(text, font, W - 170)
+    lines = gfx.wrap(text, font, W - 300)   # clear of TikTok's right-hand buttons
     while len(lines) > 5 and size > 46:
         size -= 4
         font = gfx.inter(size, "Bold")
-        lines = gfx.wrap(text, font, W - 170)
+        lines = gfx.wrap(text, font, W - 300)   # clear of TikTok's right-hand buttons
     lh = int(size * 1.22)
     y0 = int(H * 0.42) - len(lines) * lh // 2
     txt = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(txt)
     for i, ln in enumerate(lines):
-        x = (W - font.getlength(ln)) / 2
+        x = (W - 40 - font.getlength(ln)) / 2           # centred a little left of the buttons
         d.text((x, y0 + i * lh), ln, font=font, fill=(255, 255, 255, 255),
                stroke_width=max(2, size // 30), stroke_fill=(0, 0, 0, 255))
     shadow = txt.split()[3].filter(ImageFilter.GaussianBlur(10))
