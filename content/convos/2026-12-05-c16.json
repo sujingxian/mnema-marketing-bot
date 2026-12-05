@@ -1,0 +1,19 @@
+{
+ "id": "c16",
+ "say": "My dad has never said he's proud of me. Today he told my cousin he was proud of her.",
+ "reply": "That probably hurt because you’ve wanted those words from him too, and heard him give them to someone else so easily.",
+ "fetched_at": "2026-12-05T00:26:54.686407+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "dfdb13e1-982b-4025-a4dc-97d525cb6614",
+ "attempts": [
+  {
+   "reply": "That probably hurt because you’ve wanted those words from him too, and heard him give them to someone else so easily.",
+   "session_id": "dfdb13e1-982b-4025-a4dc-97d525cb6614",
+   "rejected": null,
+   "judge": null,
+   "score": 1.0,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
