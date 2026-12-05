@@ -259,6 +259,11 @@ def main():
     caps = plan.captions(entry)
     now = dt.datetime.now(dt.timezone.utc)
     day = next_post_day(now, state["history"])
+    # The workflow now runs three times a day because GitHub's cron fires hours late or not at all
+    # (2026-12-04 never ran). Only the first run that finds tomorrow unscheduled does anything.
+    if not args.dry_run and (day - now.astimezone(ET).date()).days >= 2:
+        print(f"already scheduled through {day - dt.timedelta(days=1)}; nothing to do")
+        return
 
     videos = []
     if entry["kind"] == "emotion":
