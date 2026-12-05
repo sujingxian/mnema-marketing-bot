@@ -4,6 +4,9 @@ on:
   schedule:
     # 20:17 UTC ≈ 3–4pm US Eastern → posts land at 19:30 ET the same day.
     - cron: "17 20 * * *"
+    # extra tries: GitHub drops or delays scheduled runs; run_daily exits early if tomorrow is done
+    - cron: "47 2 * * *"
+    - cron: "37 9 * * *"
   workflow_dispatch:
     inputs:
       mode:
