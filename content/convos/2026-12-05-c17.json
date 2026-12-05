@@ -1,0 +1,35 @@
+{
+ "id": "c17",
+ "say": "Someone complimented my presentation and I immediately listed everything I did wrong.",
+ "reply": "Maybe accepting the compliment felt harder than pointing out the parts you could still improve.",
+ "fetched_at": "2026-12-05T11:13:36.128789+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "a4bed317-f832-4c42-8f02-bfe2be4b7039",
+ "attempts": [
+  {
+   "reply": "You let the compliment land for a second, then turned it into a list of reasons it didn’t count.",
+   "session_id": "0eb866bf-ef73-43e5-b47b-2e3a11a2058b",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 1.0,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "You couldn’t quite let the compliment land; your mind went straight to what still felt unfinished.",
+   "session_id": "1a9a774f-3713-4bad-8789-e43ac9dba0a2",
+   "rejected": "no judge; opens by handing their story back ('You …')",
+   "judge": null,
+   "score": 1.0,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  },
+  {
+   "reply": "Maybe accepting the compliment felt harder than pointing out the parts you could still improve.",
+   "session_id": "a4bed317-f832-4c42-8f02-bfe2be4b7039",
+   "rejected": null,
+   "judge": null,
+   "score": 1.2,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
