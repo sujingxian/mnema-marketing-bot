@@ -1,0 +1,19 @@
+{
+ "id": "c18",
+ "say": "I moved to a new city two months ago and I still eat lunch alone every day.",
+ "reply": "Maybe you expected the new city to feel more like yours by now, and lunch keeps reminding you it hasn’t yet.",
+ "fetched_at": "2026-12-06T10:56:00.564935+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "3b89086f-f910-4fd7-8ca9-d80028c8aac4",
+ "attempts": [
+  {
+   "reply": "Maybe you expected the new city to feel more like yours by now, and lunch keeps reminding you it hasn’t yet.",
+   "session_id": "3b89086f-f910-4fd7-8ca9-d80028c8aac4",
+   "rejected": null,
+   "judge": null,
+   "score": 0.9,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
