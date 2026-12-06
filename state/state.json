@@ -1,5 +1,5 @@
 {
- "next_index": 36,
+ "next_index": 37,
  "history": [
   {
    "index": 0,
@@ -2493,7 +2493,123 @@
      ]
     }
    ]
+  },
+  {
+   "index": 36,
+   "slug": "emotion-22-self-negation",
+   "post_day": "2026-12-07",
+   "file": "2026-12-07-emotion-22-self-negation-f2.mp4",
+   "due": "2026-12-07T13:00:00+00:00",
+   "scheduled_at": "2026-12-06T10:55:48.843552+00:00",
+   "videos": [
+    {
+     "format": "F2",
+     "slot": 0,
+     "file": "2026-12-07-emotion-22-self-negation-f2.mp4",
+     "due": "2026-12-07T13:00:00+00:00",
+     "slug": "emotion-22-self-negation",
+     "url": "https://raw.githubusercontent.com/sujingxian/mnema-marketing-bot/main/videos/2026-12-07-emotion-22-self-negation-f2.mp4"
+    },
+    {
+     "format": "convo",
+     "slot": 1,
+     "file": "2026-12-07-convo-c18.mp4",
+     "due": "2026-12-07T18:00:00+00:00",
+     "slug": "convo-c18",
+     "record": "content/convos/2026-12-06-c18.json",
+     "url": "https://raw.githubusercontent.com/sujingxian/mnema-marketing-bot/main/videos/2026-12-07-convo-c18.mp4"
+    }
+   ],
+   "results": [
+    {
+     "service": "youtube",
+     "format": "F2",
+     "slot": 0,
+     "ok": true,
+     "post_id": "6b153f4bb4760ec00e6e4005",
+     "due": "2026-12-07T02:36:42.911185Z"
+    },
+    {
+     "service": "youtube",
+     "format": "convo",
+     "slot": 1,
+     "ok": true,
+     "post_id": "6b153f4c1835e1e9e93ef53a",
+     "due": "2026-12-07T14:46:42.911185Z"
+    },
+    {
+     "service": "tiktok",
+     "format": "F2",
+     "slot": 0,
+     "ok": true,
+     "post_id": "6b153f4cb4760ec00e6e40e5"
+    },
+    {
+     "service": "tiktok",
+     "format": "convo",
+     "slot": 1,
+     "ok": true,
+     "post_id": "6b153f4d917a597febb23fdb"
+    },
+    {
+     "service": "tiktok",
+     "channel": "qies757",
+     "format": "carousel-notebook",
+     "ok": true,
+     "post_id": "6b153f4d1c202fc1dc7ac048"
+    },
+    {
+     "service": "tiktok",
+     "channel": "qies757",
+     "format": "carousel-photo",
+     "ok": true,
+     "post_id": "6b153f4e917a597febb24046"
+    }
+   ],
+   "carousels": [
+    {
+     "kind": "notebook",
+     "id": "n08",
+     "dir": "carousels/2026-12-07-n08",
+     "photos": [],
+     "due": "2026-12-07T01:30:00+00:00",
+     "results": [
+      {
+       "service": "tiktok",
+       "channel": "qies757",
+       "format": "carousel-notebook",
+       "ok": true,
+       "post_id": "6b153f4d1c202fc1dc7ac048"
+      }
+     ]
+    },
+    {
+     "kind": "photo",
+     "id": "p08",
+     "dir": "carousels/2026-12-07-p08",
+     "photos": [
+      "c332a922-0f80-4f98-95cd-01bcc65f163c",
+      "a329f78c-dfdf-4a86-bf45-9e00a8b51992",
+      "1e2b2c04-f774-420a-be81-649bc68212c6",
+      "25a5e91a-b8ad-4e70-8be2-88c7ba0a2f6e",
+      "7baccc72-6a67-4021-94ec-fcaa5382e559",
+      "c4c67f0b-3d4e-4a48-847a-840755b766fe",
+      "c27d95cf-748f-4fb7-a86e-2a1793748637",
+      "f316c16f-8f43-4137-98ae-945d9bff7a7e"
+     ],
+     "due": "2026-12-07T09:30:00+00:00",
+     "results": [
+      {
+       "service": "tiktok",
+       "channel": "qies757",
+       "format": "carousel-photo",
+       "ok": true,
+       "post_id": "6b153f4e917a597febb24046"
+      }
+     ]
+    }
+   ]
   }
  ],
- "yt_last_due": "2026-12-06T14:26:42.911185+00:00"
+ "yt_last_due": "2026-12-07T14:46:42.911185+00:00"
 }
