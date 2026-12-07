@@ -1,0 +1,19 @@
+{
+ "id": "c19",
+ "say": "I bought something expensive I didn't need right after a bad day.",
+ "reply": "Maybe buying it gave you a quick bit of relief after the day had taken so much out of you—and now the price is making that moment feel worse.",
+ "fetched_at": "2026-12-07T12:09:21.456444+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "6892abff-f46f-4cb3-8a4f-0fa162f12454",
+ "attempts": [
+  {
+   "reply": "Maybe buying it gave you a quick bit of relief after the day had taken so much out of you—and now the price is making that moment feel worse.",
+   "session_id": "6892abff-f46f-4cb3-8a4f-0fa162f12454",
+   "rejected": null,
+   "judge": null,
+   "score": 1.075,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
