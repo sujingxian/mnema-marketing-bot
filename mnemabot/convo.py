@@ -174,7 +174,11 @@ def score(say: str, reply: str) -> float:
 
 
 def fetch(cid: str, tries: int = 5, dest: Path = CONVOS) -> Path:
-    say = dict(scenarios())[cid]
+    return fetch_say(cid, dict(scenarios())[cid], tries, dest)
+
+
+def fetch_say(cid: str, say: str, tries: int = 5, dest: Path = CONVOS) -> Path:
+    """Same as fetch() for a line that isn't in convo_scenarios.md (photo carousels use this)."""
     token = _token()
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
     attempts = []

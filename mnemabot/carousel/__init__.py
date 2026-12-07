@@ -58,10 +58,28 @@ def build(kind: str, item: dict, out_dir: Path, day: dt.date, seed: int,
             files.append(notebook.render(pg, out_dir / f"{i + 1:02d}.jpg", seed=seed * 10 + i, style=style))
     else:
         from . import photos
-        slides = list(item["slides"]) + [PS_PHOTO[seed % len(PS_PHOTO)]]
+        slides = list(item["slides"])
+        if item.get("ps", True):
+            slides.append(PS_PHOTO[seed % len(PS_PHOTO)])
+        # optional real-reply slide: item["say"] is sent to the live backend, the reply is shown
+        # verbatim after slide item["say_after"] (default: the last content slide). No reply → no slide.
+        rec = None
+        if item.get("say"):
+            from . import reply
+            try:
+                rec = reply.fetch(item)
+                at = item.get("say_after", len(item["slides"]) - 1) + 1
+                slides.insert(at, {"reply": rec})
+            except Exception as e:                       # noqa: BLE001
+                print(f"WARNING: {item['id']}: reply slide skipped: {type(e).__name__}: {str(e)[:300]}")
         chosen = photos.pick(item.get("mood", []), len(slides), used_photos or set(), seed)
         for i, (txt, ph) in enumerate(zip(slides, chosen)):
-            files.append(photos.slide(ph, txt, out_dir / f"{i + 1:02d}.jpg", first=(i == 0), seed=seed + i))
+            out = out_dir / f"{i + 1:02d}.jpg"
+            if isinstance(txt, dict):
+                from . import reply
+                files.append(reply.slide(txt["reply"], ph, out, seed=seed + i))
+            else:
+                files.append(photos.slide(ph, txt, out, first=(i == 0), seed=seed + i))
         (out_dir / "photos.json").write_text(json.dumps(
             [{k: p.get(k) for k in ("id", "creator", "license", "license_url", "landing")} for p in chosen],
             indent=1, ensure_ascii=False))

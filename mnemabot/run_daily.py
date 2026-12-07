@@ -316,6 +316,8 @@ def main():
             git("add", v["record"])
     for c in cars:
         git("add", str(c["dir"].relative_to(ROOT)))
+    if (ROOT / "content" / "convos" / "carousel").exists():
+        git("add", "content/convos/carousel")       # verbatim records behind the reply slides
     write_pinned(day, videos)
     git("add", "PINNED_COMMENTS.md")
     git("commit", "-q", "-m", f"video: {day.isoformat()} {slug} ({', '.join(v['format'] for v in videos)})")

@@ -144,8 +144,8 @@ def _cover(im: Image.Image) -> Image.Image:
     return im.crop((x, y, x + W, y + H))
 
 
-def slide(photo: dict, text: str, out: Path, first: bool = False, seed: int = 0) -> Path:
-    """One slide: photo cover-cropped to 9:16, darkened a little, text centred in TikTok's style."""
+def dark_bg(photo: dict, seed: int = 0) -> Image.Image:
+    """The photo as a low-key black-and-white 9:16 background (RGBA)."""
     im = _cover(Image.open(LIB / photo["file"]).convert("RGB"))   # no-op for harvested 9:16 files
     # dark black-and-white: greyscale, lifted contrast, pulled down to a low-key image
     g = np.asarray(im.convert("L"), np.float32)
@@ -156,7 +156,12 @@ def slide(photo: dict, text: str, out: Path, first: bool = False, seed: int = 0)
     g = g * (0.80 + 0.20 * np.sin(y * np.pi))                         # darker top/bottom edges
     arr = np.repeat(g[..., None], 3, -1)
     arr += np.random.default_rng(seed).normal(0, 3, arr.shape)        # film grain hides upscaling
-    im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
+
+
+def slide(photo: dict, text: str, out: Path, first: bool = False, seed: int = 0) -> Path:
+    """One slide: photo cover-cropped to 9:16, darkened a little, text centred in TikTok's style."""
+    im = dark_bg(photo, seed)
 
     size = 92 if first else 76
     font = gfx.inter(size, "Bold")
