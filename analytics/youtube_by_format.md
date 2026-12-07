@@ -1,14 +1,14 @@
-# YouTube Shorts by format — pulled 2026-11-30
+# YouTube Shorts by format — pulled 2026-12-07
 
 Videos published ≥ 3 days ago only (Analytics lags). Same files as TikTok / Instagram.
 
 | format | videos | avg view % | avg view s | views/video | likes | comments |
 |---|---:|---:|---:|---:|---:|---:|
 | F1 | 9 | 184.6% | 17.3 | 38 | 6 | 0 |
-| convo | 6 | 139.4% | 13.7 | 412 | 19 | 1 |
+| convo | 9 | 117.3% | 11.4 | 346 | 22 | 1 |
 | F3 | 9 | 101.5% | 9.7 | 52 | 8 | 0 |
-| F2 | 18 | 93.0% | 9.2 | 180 | 39 | 0 |
-| legacy | 7 | 45.8% | 9.7 | 25 | 7 | 0 |
+| F2 | 21 | 88.2% | 9.0 | 180 | 49 | 0 |
+| legacy | 6 | 43.7% | 9.2 | 22 | 6 | 0 |
 
 Top 5 videos by average view %:
 
