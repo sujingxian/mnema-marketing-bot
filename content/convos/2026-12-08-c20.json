@@ -1,0 +1,19 @@
+{
+ "id": "c20",
+ "say": "My partner said \"we need to talk later\" and now I can't concentrate on anything.",
+ "reply": "That vague “later” leaves your mind filling in the blanks, and it’s hard to settle when you don’t know what you’re waiting for.",
+ "fetched_at": "2026-12-08T06:46:47.003842+00:00",
+ "endpoint": "https://backend-lively-butterfly-3415.fly.dev/api/checkin/message",
+ "session_id": "921c978a-6b61-42e1-a686-d72367b885be",
+ "attempts": [
+  {
+   "reply": "That vague “later” leaves your mind filling in the blanks, and it’s hard to settle when you don’t know what you’re waiting for.",
+   "session_id": "921c978a-6b61-42e1-a686-d72367b885be",
+   "rejected": null,
+   "judge": null,
+   "score": 0.9,
+   "judge_error": "openai/gpt-4.1-mini: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err='' || openai/gpt-4.1: HTTP 200 JSONDecodeError('Expecting value: line 1 column 1 (char 0)') body='OK\\n' err=''"
+  }
+ ],
+ "note": "reply is verbatim backend output; first line written by the account owner; best of the attempts below (judge score + word overlap), none edited"
+}
