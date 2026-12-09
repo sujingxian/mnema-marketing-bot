@@ -1,0 +1,29 @@
+{
+  "id": "d04",
+  "hook": "my family forgot my birthday. then mum posted a slideshow 🎂",
+  "opener": "Hey Selina, how did today go?",
+  "turns": [
+    {
+      "say": "It’s my birthday. Nobody in my family has said a word.",
+      "reply": "Oh, Selina. You were probably hoping they’d remember without you having to remind them—and their silence is making you feel overlooked on a day that matters."
+    },
+    {
+      "say": "Then my mum posted a 2 minute birthday slideshow on Facebook.",
+      "reply": "That must have made the silence feel even more confusing—she marked your birthday publicly, but you still hadn’t heard from her directly."
+    },
+    {
+      "say": "It’s for my brother’s dog. His birthday is tomorrow.",
+      "reply": "Oh—she made the slideshow for the dog, not you. That little mix-up must have sharpened the feeling of being forgotten; maybe what you wanted was simply one personal sign that your family had thought of you."
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend",
+  "captions": {
+    "tiktok": "my family forgot my birthday. then mum posted a slideshow. would you say something or let it go?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #birthday #familydrama #journaling #mnema",
+    "youtube_title": "My family forgot my birthday. then mum posted a slideshow #shorts",
+    "youtube_desc": "It’s my birthday. Nobody in my family has said a word. → Then my mum posted a 2 minute birthday slideshow on Facebook. → It’s for my brother’s dog. His birthday is tomorrow.\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "my family forgot my birthday. then mum posted a slideshow. would you say something or let it go?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #birthday #familydrama #journaling #mnema",
+    "x": "my family forgot my birthday. then mum posted a slideshow. would you say something or let it go? (real replies from the journal app i'm building)",
+    "pinned": "would you say something or let it go?"
+  }
+}

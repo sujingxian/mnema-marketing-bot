@@ -3,7 +3,8 @@
 Each item is content/sim/<id>/ with:
     video.mp4   finished vertical video: the story's hook on top of a screen recording of the app,
                 where the owner's lines were typed into a real check-in and Mnema's replies streamed
-                in live from the production backend. Nothing in the recording is edited or re-typed.
+                in live from the production backend. Footage is only sped up (uniformly) and framed;
+                no text in it is edited or re-typed.
     meta.json   {"id", "hook", "turns": [{"say", "reply"}], "recorded_at", "app", "captions": {...}}
 Items are posted in id order, once each; used ids are read back from state.json history.
 Recordings are made on the owner's Mac (the simulator can't run in GitHub Actions).

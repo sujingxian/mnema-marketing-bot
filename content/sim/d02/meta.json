@@ -1,0 +1,29 @@
+{
+  "id": "d02",
+  "hook": "my sister is marrying my ex. it gets worse 💍",
+  "opener": "Hey Selina, how did today go?",
+  "turns": [
+    {
+      "say": "My little sister just got engaged.",
+      "reply": "That’s lovely news for her. Maybe everyone’s excitement is also making you notice whatever feels unsettled in your own life."
+    },
+    {
+      "say": "To my ex. The one who cheated on me for a year.",
+      "reply": "Oh. She’s choosing someone who broke her trust for a long time, and you’re having to watch everyone celebrate it as happy news. That may bring up a lot you didn’t expect."
+    },
+    {
+      "say": "And she just asked me to be her maid of honor.",
+      "reply": "That puts you in a painful spot: she wants you beside her for a choice that may still feel hard to accept. Maybe what you’re weighing is whether being her sister means showing up, or whether you need to protect your own peace first."
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend",
+  "captions": {
+    "tiktok": "my sister is marrying my ex. it gets worse. would you stand up there?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #sisters #familydrama #journaling #mnema",
+    "youtube_title": "My sister is marrying my ex. it gets worse #shorts",
+    "youtube_desc": "My little sister just got engaged. → To my ex. The one who cheated on me for a year. → And she just asked me to be her maid of honor.\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "my sister is marrying my ex. it gets worse. would you stand up there?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #sisters #familydrama #journaling #mnema",
+    "x": "my sister is marrying my ex. it gets worse. would you stand up there? (real replies from the journal app i'm building)",
+    "pinned": "would you stand up there?"
+  }
+}

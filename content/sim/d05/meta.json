@@ -1,0 +1,29 @@
+{
+  "id": "d05",
+  "hook": "my boss cc'd me on the layoff email by accident 📧",
+  "opener": "Hey Selina, how did today go?",
+  "turns": [
+    {
+      "say": "My boss accidentally cc’d me on an email about January layoffs.",
+      "reply": "Oh. Now January is probably sitting in your mind as a threat, even though you don’t know whether it affects you."
+    },
+    {
+      "say": "My name is on the list.",
+      "reply": "Mm. Seeing your name there turns the uncertainty into something immediate—you weren’t meant to find out this way."
+    },
+    {
+      "say": "Yesterday she told me I’m “the future of this team”.",
+      "reply": "That praise must feel hard to place beside your name on the list. Maybe what’s most unsettling is not knowing which version of her to believe."
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend",
+  "captions": {
+    "tiktok": "my boss cc'd me on the layoff email by accident. do you tell her you saw it?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #worktok #layoffs #journaling #mnema",
+    "youtube_title": "My boss cc'd me on the layoff email by accident #shorts",
+    "youtube_desc": "My boss accidentally cc’d me on an email about January layoffs. → My name is on the list. → Yesterday she told me I’m “the future of this team”.\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "my boss cc'd me on the layoff email by accident. do you tell her you saw it?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #worktok #layoffs #journaling #mnema",
+    "x": "my boss cc'd me on the layoff email by accident. do you tell her you saw it? (real replies from the journal app i'm building)",
+    "pinned": "do you tell her you saw it?"
+  }
+}

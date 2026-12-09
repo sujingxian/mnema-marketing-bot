@@ -1,0 +1,29 @@
+{
+  "id": "d03",
+  "hook": "hiding in the toilets at my best friend's wedding 🥂",
+  "opener": "Hey Selina, how was today?",
+  "turns": [
+    {
+      "say": "I’m hiding in the toilets at my best friend’s wedding.",
+      "reply": "You needed somewhere private to get through a moment you couldn’t manage in front of everyone. What happened?"
+    },
+    {
+      "say": "Her husband’s speech thanked “our real friends”. Then he looked straight at me.",
+      "reply": "He made you the target of a public little jab, and everyone else got to sit there as if it were just a speech. You’re probably trying to keep your face together more than anything."
+    },
+    {
+      "say": "I lent them $8,000 for this wedding.",
+      "reply": "You helped make this day possible, and now he’s using the speech to make you feel like you don’t belong. Maybe what stings is that your generosity was treated as something to take for granted. What would you want your best friend to understand about that moment?"
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend",
+  "captions": {
+    "tiktok": "hiding in the toilets at my best friend's wedding. do you say something about the money?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #wedding #friendship #journaling #mnema",
+    "youtube_title": "Hiding in the toilets at my best friend's wedding #shorts",
+    "youtube_desc": "I’m hiding in the toilets at my best friend’s wedding. → Her husband’s speech thanked “our real friends”. Then he looked straight at me. → I lent them $8,000 for this wedding.\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "hiding in the toilets at my best friend's wedding. do you say something about the money?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #wedding #friendship #journaling #mnema",
+    "x": "hiding in the toilets at my best friend's wedding. do you say something about the money? (real replies from the journal app i'm building)",
+    "pinned": "do you say something about the money?"
+  }
+}

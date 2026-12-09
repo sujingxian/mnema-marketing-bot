@@ -1,0 +1,29 @@
+{
+  "id": "d07",
+  "hook": "got added to the family group chat by mistake. then i read it 🎄",
+  "opener": "Evening, Selina. How did today go?",
+  "turns": [
+    {
+      "say": "My cousin added me to a family group chat by mistake.",
+      "reply": "That probably gave you a jolt—like you’d suddenly been pulled into a conversation you weren’t meant to see."
+    },
+    {
+      "say": "It’s my whole family planning Christmas. 214 messages. I’m not invited.",
+      "reply": "Oh, Selina. Seeing everyone plan Christmas together while realizing you’re not included must make the exclusion feel very deliberate, even if the chat was added by mistake."
+    },
+    {
+      "say": "The newest message is from my mum. “Act normal, she’s been added.”",
+      "reply": "That makes it clear they noticed you were there and kept planning around you anyway. You may be left wondering whether your mum wanted you to see that—or just wanted everyone else to carry on as if you hadn’t."
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend",
+  "captions": {
+    "tiktok": "got added to the family group chat by mistake. then i read it. would you reply in the chat?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #familydrama #christmas #journaling #mnema",
+    "youtube_title": "Got added to the family group chat by mistake. then i read it #shorts",
+    "youtube_desc": "My cousin added me to a family group chat by mistake. → It’s my whole family planning Christmas. 214 messages. I’m not invited. → The newest message is from my mum. “Act normal, she’s been added.”\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "got added to the family group chat by mistake. then i read it. would you reply in the chat?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #familydrama #christmas #journaling #mnema",
+    "x": "got added to the family group chat by mistake. then i read it. would you reply in the chat? (real replies from the journal app i'm building)",
+    "pinned": "would you reply in the chat?"
+  }
+}

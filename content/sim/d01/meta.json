@@ -1,0 +1,29 @@
+{
+  "id": "d01",
+  "hook": "found a second phone in my boyfriend's gym bag 📱",
+  "opener": "Hey Selina, how’d today go?",
+  "turns": [
+    {
+      "say": "I just found a second phone in my boyfriend’s gym bag.",
+      "reply": "That would make your mind start filling in blanks fast, especially with no explanation for why it’s there. You’re probably trying to stay calm while wondering what this means for the trust between you."
+    },
+    {
+      "say": "It only has one contact. Saved as “Mum 2”.",
+      "reply": "“ Mum 2” makes it feel much harder to dismiss as an ordinary spare phone—you’re left wondering what he’s keeping separate from you."
+    },
+    {
+      "say": "His mum died when he was 12.",
+      "reply": "Oh, Selina. That changes the weight of “Mum 2” completely; I can see why your mind would go somewhere unsettling. Maybe you’re caught between concern for what it could mean to him and fear about what he’s hiding from you. Which part is pressing on you more right now?"
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend",
+  "captions": {
+    "tiktok": "found a second phone in my boyfriend's gym bag. what would you do with the phone?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #relationships #cheating #journaling #mnema",
+    "youtube_title": "Found a second phone in my boyfriend's gym bag #shorts",
+    "youtube_desc": "I just found a second phone in my boyfriend’s gym bag. → It only has one contact. Saved as “Mum 2”. → His mum died when he was 12.\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "found a second phone in my boyfriend's gym bag. what would you do with the phone?\n\ni typed this scenario into mnema, the journal app i'm building. the replies are real and unedited (sped up).\n\n#storytime #minidrama #relationships #cheating #journaling #mnema",
+    "x": "found a second phone in my boyfriend's gym bag. what would you do with the phone? (real replies from the journal app i'm building)",
+    "pinned": "what would you do with the phone?"
+  }
+}
