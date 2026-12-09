@@ -1,5 +1,5 @@
 {
- "next_index": 39,
+ "next_index": 40,
  "history": [
   {
    "index": 0,
@@ -2838,7 +2838,44 @@
      ]
     }
    ]
+  },
+  {
+   "index": 39,
+   "slug": "emotion-26-conflicted",
+   "post_day": "2026-12-10",
+   "file": "2026-12-10-sim-2026-12-09-1-maya-e01.mp4",
+   "due": "2026-12-10T18:00:00+00:00",
+   "scheduled_at": "2026-12-09T15:32:33.415246+00:00",
+   "videos": [
+    {
+     "format": "sim",
+     "slot": 1,
+     "file": "2026-12-10-sim-2026-12-09-1-maya-e01.mp4",
+     "due": "2026-12-10T18:00:00+00:00",
+     "slug": "sim-2026-12-09-1-maya-e01",
+     "record": "content/sim/2026-12-09-1-maya-e01/meta.json",
+     "url": "https://raw.githubusercontent.com/sujingxian/mnema-marketing-bot/main/videos/2026-12-10-sim-2026-12-09-1-maya-e01.mp4"
+    }
+   ],
+   "results": [
+    {
+     "service": "youtube",
+     "format": "sim",
+     "slot": 1,
+     "ok": true,
+     "post_id": "6b1974957602ba67a6513e2d",
+     "due": "2026-12-09T17:02:33.415246Z"
+    },
+    {
+     "service": "tiktok",
+     "format": "sim",
+     "slot": 1,
+     "ok": true,
+     "post_id": "6b197495ddf2565586f7a1a5"
+    }
+   ],
+   "carousels": []
   }
  ],
- "yt_last_due": "2026-12-09T03:16:42.911185+00:00"
+ "yt_last_due": "2026-12-09T17:02:33.415246+00:00"
 }
