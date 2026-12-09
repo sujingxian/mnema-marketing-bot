@@ -14,6 +14,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .approval import approved
+
 ROOT = Path(__file__).resolve().parent.parent
 SIM = ROOT / "content" / "sim"
 
@@ -38,10 +40,10 @@ def queue() -> list[dict]:
 
 
 def next_items(history: list, n: int) -> list[dict]:
-    u = used(history)
-    return [m for m in queue() if m["id"] not in u][:n]
+    u, ok = used(history), approved("sim")
+    return [m for m in queue() if m["id"] not in u and m["id"] in ok][:n]
 
 
 def remaining(history: list) -> int:
-    u = used(history)
-    return sum(1 for m in queue() if m["id"] not in u)
+    u, ok = used(history), approved("sim")
+    return sum(1 for m in queue() if m["id"] not in u and m["id"] in ok)

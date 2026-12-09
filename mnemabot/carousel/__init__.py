@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 
 from ..links import CTA
+from ..approval import approved
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "content" / "carousels"
@@ -34,13 +35,12 @@ def items(kind: str) -> list[dict]:
 
 
 def next_item(kind: str, used: set[str]) -> dict:
-    pool = items(kind)
-    for it in pool:
-        if it["id"] not in used:
+    ok = approved(kind)
+    for it in items(kind):
+        if it["id"] not in used and it["id"] in ok:
             return it
-    # all used: loop, oldest first (the weekly script task should be topping this up)
-    print(f"WARNING: {kind} carousels exhausted — reusing")
-    return pool[len(used) % len(pool)]
+    # nothing approved and unused: skip the slot (owner approval gate, see approval.py)
+    raise LookupError(f"no approved {kind} carousel left — waiting for the owner's ok")
 
 
 def build(kind: str, item: dict, out_dir: Path, day: dt.date, seed: int,

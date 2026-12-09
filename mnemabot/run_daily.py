@@ -302,7 +302,8 @@ def main():
                        "caps": m["captions"], "slug": f"sim-{m['id']}",
                        "record": str((m["dir"] / "meta.json").relative_to(ROOT))})
         print(f"sim {m['id']}: {m['hook']!r} ({sim.remaining(state['history']) - len(sims)} left after today)")
-    if not args.no_convo and not sims:
+    # live-API fallback is off: its reply would go out unread (owner approval gate)
+    if False and not args.no_convo and not sims:
         try:
             cid = convo.next_id()
             rec_path = convo.fetch(cid)
@@ -322,6 +323,11 @@ def main():
                  and c.get("name") not in VIDEO_TIKTOK and not c.get("isQueuePaused")]
     cars = render_carousels(day, state, idx) if (car_chans or args.dry_run) else []
     if args.dry_run:
+        return
+    if not videos and not cars:
+        # owner approval gate: nothing approved for this day. Leave the day open so a later run
+        # (after the owner's ok lands in content/approved.json) can still schedule it.
+        print(f"nothing approved for {day}; nothing scheduled")
         return
 
     # publish video files (raw URL needs a public repo)
