@@ -81,16 +81,21 @@ def build(kind: str, item: dict, out_dir: Path, day: dt.date, seed: int,
             else:
                 files.append(photos.slide(ph, txt, out, first=(i == 0), seed=seed + i))
         (out_dir / "photos.json").write_text(json.dumps(
-            [{k: p.get(k) for k in ("id", "creator", "license", "license_url", "landing")} for p in chosen],
+            [{**{k: p.get(k) for k in ("id", "creator", "source", "license", "license_url", "landing")},
+              "credit": photos.credit(p)} for p in chosen],
             indent=1, ensure_ascii=False))
+        (out_dir / "credits.txt").write_text(photos.credits_line(chosen) + "\n")
     return files
 
 
-def captions(kind: str, item: dict) -> dict:
+def captions(kind: str, item: dict, out_dir: Path | None = None) -> dict:
     body = item.get("caption") or item["slides"][0]
+    cred = ""
+    if out_dir is not None and (out_dir / "credits.txt").exists():
+        cred = "\n\n" + (out_dir / "credits.txt").read_text().strip()      # 2026-12-09: owner wants sources shown
     return {
         "title": item["title"][:90],
-        "tiktok": f"{body} {CTA['tiktok']} {item.get('tags', '#journaling #feelings')}",
+        "tiktok": f"{body} {CTA['tiktok']} {item.get('tags', '#journaling #feelings')}{cred}",
         "ai_generated": kind == "notebook",        # generated photo-realistic pages → TikTok AIGC label
     }
 

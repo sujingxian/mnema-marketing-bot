@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import plan, emotion, feature, buffer, convo, carousel
+from . import plan, emotion, feature, buffer, convo, carousel, sim
 from .formats import FORMATS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +51,11 @@ CAROUSEL_SLOTS_LOCAL = [(12, 30), (20, 30)]   # notebook carousel, photo carouse
 CAROUSEL_TZ = ZoneInfo("Australia/Hobart")
 CAROUSEL_SCHEDULING = "notification"     # "automatic" = posts silent; "notification" = owner adds a sound
 CAROUSELS = ROOT / "carousels"
+# 2026-12-09: the video account posts conversations only, no more text cards. First choice is a
+# screen recording of the real app (content/sim, made on the owner's Mac); when that queue is empty
+# it falls back to a live API reply rendered as a chat (convo.py). Slot 1 = 13:00 ET.
+TEXT_CARDS = False
+SIM_SLOTS = [1]
 
 
 def load_state() -> dict:
@@ -233,7 +238,7 @@ def render_carousels(day: dt.date, state: dict, idx: int) -> list[dict]:
             if (d / "photos.json").exists():
                 ph = [p["id"] for p in json.loads((d / "photos.json").read_text())]
             out.append({"kind": kind, "id": item["id"], "slot": slot, "dir": d, "files": files,
-                        "photos": ph, "caps": carousel.captions(kind, item),
+                        "photos": ph, "caps": carousel.captions(kind, item, d),
                         "due": carousel_due(day, slot)})
             print(f"carousel {kind} {item['id']}: {len(files)} slides → {d.relative_to(ROOT)}")
         except Exception as e:
@@ -266,7 +271,9 @@ def main():
         return
 
     videos = []
-    if entry["kind"] == "emotion":
+    if not TEXT_CARDS:
+        pass
+    elif entry["kind"] == "emotion":
         formats = args.formats.split(",") if args.formats else plan.formats_for_day(idx)
         for f in formats:
             if f not in FORMATS:
@@ -286,14 +293,23 @@ def main():
     # real conversation (13:00 ET). Never blocks the day: on any failure the card still goes out.
     convo_rec = None
     convo_err = None                                # kept in state.json: Action logs aren't readable from here
-    if not args.no_convo:
+    sims = [] if TEXT_CARDS else sim.next_items(state["history"], len(SIM_SLOTS))
+    for slot, m in zip(SIM_SLOTS, sims):
+        sfile = f"{day.isoformat()}-sim-{m['id']}.mp4"
+        VIDEOS.mkdir(parents=True, exist_ok=True)
+        shutil.copy(m["dir"] / "video.mp4", VIDEOS / sfile)
+        videos.append({"format": "sim", "slot": slot, "file": sfile, "due": slot_time(day, slot),
+                       "caps": m["captions"], "slug": f"sim-{m['id']}",
+                       "record": str((m["dir"] / "meta.json").relative_to(ROOT))})
+        print(f"sim {m['id']}: {m['hook']!r} ({sim.remaining(state['history']) - len(sims)} left after today)")
+    if not args.no_convo and not sims:
         try:
             cid = convo.next_id()
             rec_path = convo.fetch(cid)
             convo_rec = json.loads(rec_path.read_text())
             cfile = f"{day.isoformat()}-convo-{cid}.mp4"
             convo.build(convo_rec, VIDEOS / cfile, AUDIO[(idx + 1) % len(AUDIO)])
-            videos.append({"format": "convo", "slot": 1, "file": cfile, "due": slot_time(day, 1),
+            videos.append({"format": "convo", "slot": SIM_SLOTS[0], "file": cfile, "due": slot_time(day, SIM_SLOTS[0]),
                            "caps": convo.captions(convo_rec), "slug": f"convo-{cid}",
                            "record": str(rec_path.relative_to(ROOT))})
             print(f"convo {cid}: {convo_rec['say']!r} → {convo_rec['reply']!r}")
@@ -320,7 +336,7 @@ def main():
         git("add", "content/convos/carousel")       # verbatim records behind the reply slides
     write_pinned(day, videos)
     git("add", "PINNED_COMMENTS.md")
-    git("commit", "-q", "-m", f"video: {day.isoformat()} {slug} ({', '.join(v['format'] for v in videos)})")
+    git("commit", "-q", "-m", f"video: {day.isoformat()} ({', '.join(v['slug'] for v in videos) or 'carousels only'})")
     git("push", "-q", "origin", BRANCH)
     for v in videos:
         v["url"] = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/videos/{v['file']}"
@@ -382,7 +398,7 @@ def main():
 
     state["history"].append({
         "index": idx, "slug": slug, "post_day": day.isoformat(),
-        "file": videos[0]["file"], "due": videos[0]["due"].isoformat(),   # kept for older tooling
+        **({"file": videos[0]["file"], "due": videos[0]["due"].isoformat()} if videos else {"due": None}),
         "scheduled_at": now.isoformat(),
         "videos": [{k: (val.isoformat() if k == "due" else val) for k, val in v.items() if k != "caps"}
                    for v in videos],

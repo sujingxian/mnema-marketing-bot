@@ -30,13 +30,13 @@ echo the example reply, and the video would then show our words labelled as Mnem
 - c18 | I moved to a new city two months ago and I still eat lunch alone every day.
 - c19 | I bought something expensive I didn't need right after a bad day.
 - c20 | My partner said "we need to talk later" and now I can't concentrate on anything.
-- c21 | I slept nine hours and I'm still tired.
-- c22 | I've been meaning to call my grandma for weeks and I keep not doing it.
-- c23 | Someone took credit for my idea in a meeting and I didn't say anything.
-- c24 | I'm 29 and I feel behind everyone I went to school with.
-- c25 | I cried at a dog food ad today and I don't even know why.
-- c26 | My best friend is moving overseas next month and I keep pretending I'm fine about it.
-- c27 | I keep starting new hobbies and quitting after a week.
-- c28 | I waited all day for a reply and when it came it was just "haha".
-- c29 | I said no to something for the first time and I feel like a terrible person.
-- c30 | I got a 9 out of 10 on my review and all I can think about is the missing point.
+- c21 | My boyfriend has a second phone, and the only contact in it is saved as 'Mum 2'. His mum died when he was 12.
+- c22 | My sister just told me she's engaged to my ex, and she wants me to be her maid of honour.
+- c23 | I got an email meant for my boss. It's the list of people being let go in January, and I'm on it.
+- c24 | My boyfriend proposed in front of his whole family tonight and I said no. His mum keeps texting me.
+- c25 | My family made a Christmas group chat without me, and my cousin added me by mistake. The last message says 'act normal'.
+- c26 | I found out my best friend has been telling everyone my secrets for years. She's my bridesmaid next month.
+- c27 | My dad left a voicemail meant for someone else. He called her 'my love'. My mum is downstairs.
+- c28 | My flatmate has been reading my journal. I know because she quoted it back to me in an argument.
+- c29 | My manager took credit for my project in front of the CEO, then thanked me for 'helping a bit'.
+- c30 | My mum posted a birthday slideshow for my brother's dog. She forgot my birthday. It was yesterday.

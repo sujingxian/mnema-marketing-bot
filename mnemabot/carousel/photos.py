@@ -114,6 +114,42 @@ def harvest(per_query: int = 4):
     print(f"added {added}, library {len(man['photos'])}")
 
 
+def _unescape(t: str) -> str:
+    """Openverse returns some names in JavaScript escape() form ('Luk%E1%u0161')."""
+    import re
+    t = re.sub(r"%u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), t)
+    return re.sub(r"%([0-9a-fA-F]{2})", lambda m: chr(int(m.group(1), 16)), t)
+
+
+SOURCES = {"stocksnap": "StockSnap", "flickr": "Flickr", "wikimedia": "Wikimedia Commons",
+           "rawpixel": "rawpixel", "nappy": "nappy"}
+
+
+def credit(photo: dict) -> str:
+    """Short on-slide credit: 'photo: Name / Source · CC0'."""
+    who = _unescape(photo.get("creator") or "").strip()
+    src = SOURCES.get(photo.get("source") or "", photo.get("source") or "Openverse")
+    lic = {"cc0": "CC0", "pdm": "public domain"}.get(photo.get("license") or "", photo.get("license") or "")
+    return f"photo: {who + ' / ' if who else ''}{src} · {lic}"
+
+
+def credits_line(photos: list[dict]) -> str:
+    """Caption line listing every photo's creator once."""
+    names = []
+    for p in photos:
+        c = credit(p).removeprefix("photo: ").split(" · ")[0]
+        if c not in names:
+            names.append(c)
+    return "📷 photos: " + ", ".join(names) + " (CC0 / public domain, via Openverse)"
+
+
+def draw_credit(im: Image.Image, text: str) -> None:
+    """Small grey credit, bottom left, just above TikTok's caption area."""
+    f = gfx.inter(26, "Medium")
+    ImageDraw.Draw(im).text((60, H - 600), text, font=f, fill=(200, 200, 200, 170),
+                            stroke_width=2, stroke_fill=(0, 0, 0, 160))
+
+
 def pick(moods: list[str], n: int, used: set[str], seed: int) -> list[dict]:
     """n photos matching the moods, least-used first, never blocked."""
     rng = random.Random(seed)
@@ -183,6 +219,7 @@ def slide(photo: dict, text: str, out: Path, first: bool = False, seed: int = 0)
     sh.putalpha(shadow.point(lambda v: int(v * 0.5)))
     im.alpha_composite(sh)
     im.alpha_composite(txt)
+    draw_credit(im, credit(photo))
     out.parent.mkdir(parents=True, exist_ok=True)
     im.convert("RGB").save(out, "JPEG", quality=88, optimize=True)
     return out

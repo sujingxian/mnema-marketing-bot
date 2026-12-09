@@ -48,6 +48,7 @@ def slide(rec: dict, photo: dict, out: Path, seed: int = 0) -> Path:
     y += me.height + 60
     im.alpha_composite(gfx.icon(60), (LEFT - 20, y + 6))
     im.alpha_composite(ai, (LEFT + 60, y))
+    photos.draw_credit(im, photos.credit(photo))
     out.parent.mkdir(parents=True, exist_ok=True)
     im.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
     return out
