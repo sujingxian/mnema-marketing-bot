@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-09-1-maya-e01",
+  "series": "maya",
+  "episode": 1,
+  "hook": "found a second phone in my boyfriend's gym bag. part 1",
+  "opener": "Hey Maya, how did today go?",
+  "turns": [
+    {
+      "say": "I found a second phone in Dan’s gym bag tonight.",
+      "reply": "You weren’t expecting to find that, and now there’s something you can’t easily explain away. Something about it has probably unsettled what you thought you knew about Dan."
+    },
+    {
+      "say": "It only has one contact. Saved as “Mum 2”.",
+      "reply": "That label makes it feel deliberate, like he wanted a separate line that wouldn’t be obvious. You’re left wondering what he’s keeping from you."
+    },
+    {
+      "say": "His mum died when he was 12. I put the phone back. I haven’t said a word.",
+      "reply": "Oh—then “Mum 2” lands very differently. You put it back because you don’t yet know what you’ve found, and saying something could make it real before you understand it. What feels most important to protect right now: your trust in Dan, or the chance that this has an explanation you haven’t seen yet?"
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend, own account per character",
+  "captions": {
+    "tiktok": "found a second phone in my boyfriend's gym bag. part 1. would you ask him about the phone?\n\nMaya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\n#storytime #minidrama #relationships #series #journaling #mnema",
+    "youtube_title": "Found a second phone in my boyfriend's gym bag. part 1 #shorts",
+    "youtube_desc": "I found a second phone in Dan’s gym bag tonight. → It only has one contact. Saved as “Mum 2”. → His mum died when he was 12. I put the phone back. I haven’t said a word.\n\nMaya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "found a second phone in my boyfriend's gym bag. part 1. would you ask him about the phone?\n\nMaya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\n#storytime #minidrama #relationships #series #journaling #mnema",
+    "x": "found a second phone in my boyfriend's gym bag. part 1. would you ask him about the phone? (Maya's diary — real replies from the journal app i'm building)",
+    "pinned": "would you ask him about the phone? part 2 soon"
+  }
+}

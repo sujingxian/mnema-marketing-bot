@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-09-2-jess-e01",
+  "series": "jess",
+  "episode": 1,
+  "hook": "my sister is marrying my ex. part 1",
+  "opener": "Hey Jess, how did today go?",
+  "turns": [
+    {
+      "say": "My little sister Chloe just got engaged.",
+      "reply": "That’s lovely news—Chloe must be so excited. You may be feeling the shift of her life moving into a new chapter, too."
+    },
+    {
+      "say": "To Liam. My ex. The one who cheated on me for a whole year.",
+      "reply": "Oh. That puts you right up against what he did, while everyone else is celebrating their engagement. You may be carrying the hurt of it all over again."
+    },
+    {
+      "say": "She just asked me to be her maid of honor. In front of Mum. Everyone went quiet and looked at me.",
+      "reply": "Being asked in front of everyone left you no room to react privately, especially with Liam being your ex. Maybe you’re caught between wanting to show up for Chloe and not wanting to stand beside him."
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend, own account per character",
+  "captions": {
+    "tiktok": "my sister is marrying my ex. part 1. do you say yes?\n\nJess's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\n#storytime #minidrama #sisters #familydrama #series #mnema",
+    "youtube_title": "My sister is marrying my ex. part 1 #shorts",
+    "youtube_desc": "My little sister Chloe just got engaged. → To Liam. My ex. The one who cheated on me for a whole year. → She just asked me to be her maid of honor. In front of Mum. Everyone went quiet and looked at me.\n\nJess's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "my sister is marrying my ex. part 1. do you say yes?\n\nJess's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\n#storytime #minidrama #sisters #familydrama #series #mnema",
+    "x": "my sister is marrying my ex. part 1. do you say yes? (Jess's diary — real replies from the journal app i'm building)",
+    "pinned": "do you say yes? part 2 soon"
+  }
+}

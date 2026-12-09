@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-09-3-priya-e01",
+  "series": "priya",
+  "episode": 1,
+  "hook": "my boss cc'd me on the layoff list by accident. part 1",
+  "opener": "Hey Priya, how did today go?",
+  "turns": [
+    {
+      "say": "My boss Karen accidentally cc’d me on an email about January layoffs.",
+      "reply": "Oh. You weren’t meant to see that, and now a vague possibility has landed right in your inbox. That’s a lot to have to carry through the rest of the day."
+    },
+    {
+      "say": "My name is on the list. Third from the top.",
+      "reply": "Oh, Priya. Seeing your name there makes the uncertainty suddenly feel real—and being third on the list must make it hard not to read into every detail."
+    },
+    {
+      "say": "Yesterday she told me I’m “the future of this team”. Then she asked me to train the new hire.",
+      "reply": "That praise and being asked to train someone now sit beside your name on the list, making it hard to know what to trust. Maybe what stings is being asked to invest in the team’s future while wondering whether you have one there—what would you most want Karen to explain?"
+    }
+  ],
+  "recorded_at": "2026-12-09",
+  "app": "Mnema iOS 1.9 (16) debug build, iOS Simulator, production backend, own account per character",
+  "captions": {
+    "tiktok": "my boss cc'd me on the layoff list by accident. part 1. do you train her?\n\nPriya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\n#storytime #minidrama #worktok #layoffs #series #mnema",
+    "youtube_title": "My boss cc'd me on the layoff list by accident. part 1 #shorts",
+    "youtube_desc": "My boss Karen accidentally cc’d me on an email about January layoffs. → My name is on the list. Third from the top. → Yesterday she told me I’m “the future of this team”. Then she asked me to train the new hire.\n\nPriya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "my boss cc'd me on the layoff list by accident. part 1. do you train her?\n\nPriya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\n#storytime #minidrama #worktok #layoffs #series #mnema",
+    "x": "my boss cc'd me on the layoff list by accident. part 1. do you train her? (Priya's diary — real replies from the journal app i'm building)",
+    "pinned": "do you train her? part 2 soon"
+  }
+}
