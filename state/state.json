@@ -1,5 +1,5 @@
 {
- "next_index": 40,
+ "next_index": 41,
  "history": [
   {
    "index": 0,
@@ -2875,7 +2875,76 @@
     }
    ],
    "carousels": []
+  },
+  {
+   "index": 40,
+   "slug": "emotion-28-weariness",
+   "post_day": "2026-12-14",
+   "file": "2026-12-14-sim-2026-12-13-1-maya-e02.mp4",
+   "due": "2026-12-14T18:00:00+00:00",
+   "scheduled_at": "2026-12-13T16:43:25.254334+00:00",
+   "videos": [
+    {
+     "format": "sim",
+     "slot": 1,
+     "file": "2026-12-14-sim-2026-12-13-1-maya-e02.mp4",
+     "due": "2026-12-14T18:00:00+00:00",
+     "slug": "sim-2026-12-13-1-maya-e02",
+     "record": "content/sim/2026-12-13-1-maya-e02/meta.json",
+     "url": "https://raw.githubusercontent.com/sujingxian/mnema-marketing-bot/main/videos/2026-12-14-sim-2026-12-13-1-maya-e02.mp4"
+    }
+   ],
+   "results": [
+    {
+     "service": "youtube",
+     "format": "sim",
+     "slot": 1,
+     "ok": true,
+     "post_id": "6b1ecb31a50980c69c6055b4",
+     "due": "2026-12-13T18:13:25.254334Z"
+    },
+    {
+     "service": "tiktok",
+     "format": "sim",
+     "slot": 1,
+     "ok": true,
+     "post_id": "6b1ecb3174fb13340962ee84"
+    },
+    {
+     "service": "tiktok",
+     "channel": "qies757",
+     "format": "carousel-photo",
+     "ok": true,
+     "post_id": "6b1ecb32cc218f1d97b76ff4"
+    }
+   ],
+   "carousels": [
+    {
+     "kind": "photo",
+     "id": "p13",
+     "dir": "carousels/2026-12-14-p13",
+     "photos": [
+      "c4c67f0b-3d4e-4a48-847a-840755b766fe",
+      "c27d95cf-748f-4fb7-a86e-2a1793748637",
+      "f316c16f-8f43-4137-98ae-945d9bff7a7e",
+      "70a8115e-f299-4196-819d-8c2c66c61de8",
+      "f8bd03cc-0487-464b-89f6-87403a4c1ecb",
+      "a5ff20c4-21cc-45c4-8a93-8888c9614c9a",
+      "cbbce018-2d08-40a0-aada-cf8d09afe48b"
+     ],
+     "due": "2026-12-14T09:30:00+00:00",
+     "results": [
+      {
+       "service": "tiktok",
+       "channel": "qies757",
+       "format": "carousel-photo",
+       "ok": true,
+       "post_id": "6b1ecb32cc218f1d97b76ff4"
+      }
+     ]
+    }
+   ]
   }
  ],
- "yt_last_due": "2026-12-09T17:02:33.415246+00:00"
+ "yt_last_due": "2026-12-13T18:13:25.254334+00:00"
 }
