@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-13-3-priya-e01b",
+  "series": "priya",
+  "episode": 1,
+  "hook": "my boss sent me the layoff list by accident. part 1",
+  "opener": "How was today, Priya?",
+  "turns": [
+    {
+      "say": "My boss Karen sent me the January layoffs list by accident. My name is third from the top. Yesterday she called me the future of this team and asked me to train the new hire.",
+      "reply": "That’s a brutal contradiction, Priya—the praise and asking you to train someone made it sound like you had a future there, while your name is third on the list. So the praise suddenly feels impossible to trust."
+    }
+  ],
+  "takes": 1,
+  "start": 6.5,
+  "recorded_at": "2026-12-13",
+  "app": "Mnema iOS debug build, iOS Simulator, production backend, own account per character",
+  "captions": {
+    "tiktok": "my boss sent me the layoff list by accident. part 1. do you tell her you saw it?\n\nPriya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\n#storytime #minidrama #worktok #layoffs #series #mnema",
+    "youtube_title": "My boss sent me the layoff list by accident. part 1 #shorts",
+    "youtube_desc": "My boss Karen sent me the January layoffs list by accident. My name is third from the top. Yesterday she called me the future of this team and asked me to train the new hire.\n\nPriya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\nMnema on the App Store: search \"Mnema journal\".",
+    "instagram": "my boss sent me the layoff list by accident. part 1. do you tell her you saw it?\n\nPriya's diary, ep 1. a made-up story typed into mnema, the journal app i'm building, one entry a day. the replies are real and unedited (sped up). watch whether it remembers.\n\n#storytime #minidrama #worktok #layoffs #series #mnema",
+    "x": "my boss sent me the layoff list by accident. part 1. do you tell her you saw it? (Priya's diary — real replies from the journal app i'm building)",
+    "pinned": "do you tell her you saw it? part 2 soon"
+  }
+}
