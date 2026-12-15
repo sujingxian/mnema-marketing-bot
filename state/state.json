@@ -1,5 +1,5 @@
 {
- "next_index": 42,
+ "next_index": 43,
  "history": [
   {
    "index": 0,
@@ -3013,7 +3013,75 @@
      ]
     }
    ]
+  },
+  {
+   "index": 42,
+   "slug": "emotion-31-dazed",
+   "post_day": "2026-12-16",
+   "file": "2026-12-16-sim-2026-12-13-3-priya-e01b.mp4",
+   "due": "2026-12-16T18:00:00+00:00",
+   "scheduled_at": "2026-12-15T07:00:25.125733+00:00",
+   "videos": [
+    {
+     "format": "sim",
+     "slot": 1,
+     "file": "2026-12-16-sim-2026-12-13-3-priya-e01b.mp4",
+     "due": "2026-12-16T18:00:00+00:00",
+     "slug": "sim-2026-12-13-3-priya-e01b",
+     "record": "content/sim/2026-12-13-3-priya-e01b/meta.json",
+     "url": "https://raw.githubusercontent.com/sujingxian/mnema-marketing-bot/main/videos/2026-12-16-sim-2026-12-13-3-priya-e01b.mp4"
+    }
+   ],
+   "results": [
+    {
+     "service": "youtube",
+     "format": "sim",
+     "slot": 1,
+     "ok": true,
+     "post_id": "6b20e58eef0a7640d3d4c1ee",
+     "due": "2026-12-15T08:30:25.125733Z"
+    },
+    {
+     "service": "tiktok",
+     "format": "sim",
+     "slot": 1,
+     "ok": true,
+     "post_id": "6b20e58fdc6fd2a39f430746"
+    },
+    {
+     "service": "tiktok",
+     "channel": "qies757",
+     "format": "carousel-photo",
+     "ok": true,
+     "post_id": "6b20e590ef0a7640d3d4c4cb"
+    }
+   ],
+   "carousels": [
+    {
+     "kind": "photo",
+     "id": "p17",
+     "dir": "carousels/2026-12-16-p17",
+     "photos": [
+      "e9855f3c-80b8-4cc9-9aaa-da4ad6321e0d",
+      "665b197c-ecb6-476f-aa7e-4c9a5838dd7a",
+      "47fa2e87-5c14-4fea-a75d-14fda0542394",
+      "b579f496-7102-421f-9865-31d9c5c2b250",
+      "eddbd844-0baf-408c-bee5-bc0109e33ddd",
+      "3d332d82-f60f-49d8-b8dc-624d49fcf96a"
+     ],
+     "due": "2026-12-16T09:30:00+00:00",
+     "results": [
+      {
+       "service": "tiktok",
+       "channel": "qies757",
+       "format": "carousel-photo",
+       "ok": true,
+       "post_id": "6b20e590ef0a7640d3d4c4cb"
+      }
+     ]
+    }
+   ]
   }
  ],
- "yt_last_due": "2026-12-14T10:29:41.765853+00:00"
+ "yt_last_due": "2026-12-15T08:30:25.125733+00:00"
 }
