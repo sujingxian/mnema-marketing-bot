@@ -3,6 +3,9 @@
 TikTok and Instagram can't pin comments through any API. After a post goes live, paste its line as a comment and pin it (about 1 minute).
 
 ---
+## 2026-12-16
+- **13:00 ET · sim-2026-12-13-3-priya-e01b** → do you tell her you saw it? part 2 soon
+
 ## 2026-12-15
 - **13:00 ET · sim-2026-12-13-2-jess-e01b** → do you say yes? part 2 soon
 
