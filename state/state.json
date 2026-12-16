@@ -1,5 +1,5 @@
 {
- "next_index": 43,
+ "next_index": 44,
  "history": [
   {
    "index": 0,
@@ -3077,6 +3077,47 @@
        "format": "carousel-photo",
        "ok": true,
        "post_id": "6b20e590ef0a7640d3d4c4cb"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "slug": "emotion-32-chaos",
+   "post_day": "2026-12-17",
+   "due": null,
+   "scheduled_at": "2026-12-16T09:12:54.125635+00:00",
+   "videos": [],
+   "results": [
+    {
+     "service": "tiktok",
+     "channel": "qies757",
+     "format": "carousel-photo",
+     "ok": true,
+     "post_id": "6b22561a434bb1a600185aaa"
+    }
+   ],
+   "carousels": [
+    {
+     "kind": "photo",
+     "id": "p19",
+     "dir": "carousels/2026-12-17-p19",
+     "photos": [
+      "89ed48fc-8a15-4047-bb95-a2fadab2cf1f",
+      "dc7ee389-0e89-4dd1-9310-0456312a1ea5",
+      "71856ccd-2643-4679-87aa-0c4ba6c75dfb",
+      "39deec50-f5d3-45d0-8165-46b2f28649e7",
+      "c4c67f0b-3d4e-4a48-847a-840755b766fe"
+     ],
+     "due": "2026-12-17T09:30:00+00:00",
+     "results": [
+      {
+       "service": "tiktok",
+       "channel": "qies757",
+       "format": "carousel-photo",
+       "ok": true,
+       "post_id": "6b22561a434bb1a600185aaa"
       }
      ]
     }
