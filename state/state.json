@@ -1,5 +1,5 @@
 {
- "next_index": 44,
+ "next_index": 45,
  "history": [
   {
    "index": 0,
@@ -3118,6 +3118,48 @@
        "format": "carousel-photo",
        "ok": true,
        "post_id": "6b22561a434bb1a600185aaa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "slug": "emotion-34-fragility",
+   "post_day": "2026-12-18",
+   "due": null,
+   "scheduled_at": "2026-12-17T08:55:17.217159+00:00",
+   "videos": [],
+   "results": [
+    {
+     "service": "tiktok",
+     "channel": "qies757",
+     "format": "carousel-photo",
+     "ok": true,
+     "post_id": "6b23a37939c237793f9d57e2"
+    }
+   ],
+   "carousels": [
+    {
+     "kind": "photo",
+     "id": "p20",
+     "dir": "carousels/2026-12-18-p20",
+     "photos": [
+      "b579f496-7102-421f-9865-31d9c5c2b250",
+      "eddbd844-0baf-408c-bee5-bc0109e33ddd",
+      "e9855f3c-80b8-4cc9-9aaa-da4ad6321e0d",
+      "3d332d82-f60f-49d8-b8dc-624d49fcf96a",
+      "0d4dc9f6-b14a-46e0-97e9-852ad1062968",
+      "47fa2e87-5c14-4fea-a75d-14fda0542394"
+     ],
+     "due": "2026-12-18T09:30:00+00:00",
+     "results": [
+      {
+       "service": "tiktok",
+       "channel": "qies757",
+       "format": "carousel-photo",
+       "ok": true,
+       "post_id": "6b23a37939c237793f9d57e2"
       }
      ]
     }
